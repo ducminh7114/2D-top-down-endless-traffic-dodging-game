@@ -46,9 +46,16 @@ public class TrafficVehicle : MonoBehaviour
     [Range(0f, 1f)]
     public float goldenChance = 0.01f;
 
+    // Allows this vehicle to become golden.
+    public bool canBecomeGolden = false;
+
+    // Identifies an actual golden vehicle.
     public bool isGolden = false;
 
     public TrafficVehicle goldenPrefab;
+
+    [Header("Golden Coin")]
+    public GameObject goldCoin;
 
     [Header("Coin Reward")]
     public int CoinReward = 1;
@@ -99,25 +106,32 @@ public class TrafficVehicle : MonoBehaviour
         else
             targetRotation = 0f;
 
-
-        if (!isGolden)
-        {
-            GenerateGoldenVehicle();
-        }
+        GenerateGoldenVehicle();
 
         if (LeftHeadlight != null)
             LeftHeadlight.enabled = false;
 
         if (RightHeadlight != null)
             RightHeadlight.enabled = false;
+
+        // Show coin only on golden vehicles
+        if (goldCoin != null)
+        {
+            goldCoin.SetActive(isGolden);
+        }
     }
 
 
     private void GenerateGoldenVehicle()
     {
+        // Only vehicles allowed to become golden can roll.
+        if (!canBecomeGolden || isGolden)
+            return;
+
         if (goldenPrefab == null)
             return;
 
+        // Random percentage check.
         if (Random.value >= goldenChance)
             return;
 
@@ -128,7 +142,9 @@ public class TrafficVehicle : MonoBehaviour
             transform.parent
         );
 
-        // Preserve original movement settings.
+        // Mark as an actual golden vehicle.
+        goldenVehicle.isGolden = true;
+
         goldenVehicle.Initialize(
             moveSpeed,
             targetX,
@@ -136,7 +152,6 @@ public class TrafficVehicle : MonoBehaviour
             despawnY
         );
 
-        // Remove original normal vehicle.
         Destroy(gameObject);
     }
 

@@ -48,7 +48,6 @@ public class GameManager : MonoBehaviour
     private const string COINS_KEY = "TrafficCoins";
 
     private Label coinText;
-    private Button deleteAllDataButton;
 
     [Header("UI Document")]
     public UIDocument uiDocument;
@@ -62,6 +61,7 @@ public class GameManager : MonoBehaviour
 
     private Button restartButton;
     private Button mainMenuButton;
+    private Button deleteAllDataButton;
 
     private float scoreTimer;
 
@@ -111,6 +111,7 @@ public class GameManager : MonoBehaviour
 
         restartButton = root.Q<Button>("RestartButton");
         mainMenuButton = root.Q<Button>("MainMenuButton");
+        deleteAllDataButton = root.Q<Button>("DeleteAllDataButton");
 
         if (restartButton != null)
             restartButton.clicked += RestartGame;
