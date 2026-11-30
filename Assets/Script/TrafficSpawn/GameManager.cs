@@ -255,6 +255,22 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        PlayerShield shield = GetComponent<PlayerShield>();
+
+        if (shield != null && shield.TryBlockHit())
+        {
+            Debug.Log("Shield blocked the collision!");
+            return;
+        }
+
+        // No shield protection. Continue with your normal collision logic.
+        GameManager.Instance.GameOver();
+
+        if (PowerUpManager.Instance != null)
+        {
+            PowerUpManager.Instance.CancelTrafficSlow();
+        }
+
         if (currentState != GameState.Playing)
             return;
 

@@ -219,16 +219,18 @@ public class TrafficVehicle : MonoBehaviour
         if (!initialized)
             return;
 
-        elapsed += Time.deltaTime;
+        float deltaTime = GetTrafficDeltaTime();
+
+        elapsed += deltaTime;
 
         Vector3 position = transform.position;
 
         // Move vehicle downward.
-        position.y -= moveSpeed * Time.deltaTime;
+        position.y -= moveSpeed * deltaTime;
 
         if (canTurn && elapsed >= laneChangeDelay)
         {
-            turnElapsed += Time.deltaTime;
+            turnElapsed += deltaTime;
 
             if (!turningLightStarted)
             {
@@ -258,7 +260,7 @@ public class TrafficVehicle : MonoBehaviour
             transform.rotation = Quaternion.Lerp(
                 transform.rotation,
                 Quaternion.Euler(0f, 0f, targetAngle),
-                rotationSpeed * Time.deltaTime
+                rotationSpeed * deltaTime
             );
         }
 
@@ -276,18 +278,28 @@ public class TrafficVehicle : MonoBehaviour
             yield break;
 
         float timer = 0f;
+        float blinkTimer = 0f;
+
         bool lightOn = false;
 
         float interval = Mathf.Max(0.05f, blinkInterval);
 
         while (timer < laneChangeDuration)
         {
-            lightOn = !lightOn;
-            targetLight.enabled = lightOn;
+            float deltaTime = GetTrafficDeltaTime();
 
-            yield return new WaitForSeconds(interval);
+            timer += deltaTime;
+            blinkTimer += deltaTime;
 
-            timer += interval;
+            while (blinkTimer >= interval)
+            {
+                blinkTimer -= interval;
+
+                lightOn = !lightOn;
+                targetLight.enabled = lightOn;
+            }
+
+            yield return null;
         }
 
         targetLight.enabled = false;
@@ -298,5 +310,14 @@ public class TrafficVehicle : MonoBehaviour
     {
         if (blinkCoroutine != null)
             StopCoroutine(blinkCoroutine);
+    }
+
+    private float GetTrafficDeltaTime()
+    {
+        float scale = PowerUpManager.Instance != null
+            ? PowerUpManager.Instance.TrafficTimeScale
+            : 1f;
+
+        return Time.deltaTime * scale;
     }
 }

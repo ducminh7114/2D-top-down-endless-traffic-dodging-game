@@ -173,7 +173,19 @@ public class TrafficSpawner : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(spawnInterval);
+            float timer = 0f;
+
+            while (timer < spawnInterval)
+            {
+                float trafficScale =
+                    PowerUpManager.Instance != null
+                    ? PowerUpManager.Instance.TrafficTimeScale
+                    : 1f;
+
+                timer += Time.deltaTime * trafficScale;
+
+                yield return null;
+            }
 
             if (plannedWaves.Count == 0)
             {
