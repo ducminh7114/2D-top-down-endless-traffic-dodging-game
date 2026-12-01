@@ -7,10 +7,7 @@ using UnityEngine;
 public class ShieldPowerUpEffect : PowerUpEffect
 {
     [Header("Shield Settings")]
-    [Min(0.1f)]
     public float duration = 8f;
-
-    [Tooltip("If enabled, shield disappears after blocking one hit.")]
     public bool oneHitOnly = false;
 
     public override bool Activate(PowerUpContext context)
@@ -23,14 +20,13 @@ public class ShieldPowerUpEffect : PowerUpEffect
 
         if (shield == null)
         {
-            Debug.LogError(
-                "PlayerShield component is missing from Player!"
-            );
-
+            Debug.LogError("Player is missing PlayerShield component!");
             return false;
         }
 
         shield.Activate(duration, oneHitOnly);
+
+        Debug.Log("Shield Activated!");
 
         return true;
     }

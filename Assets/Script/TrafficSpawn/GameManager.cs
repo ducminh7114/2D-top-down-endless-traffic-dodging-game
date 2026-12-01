@@ -255,32 +255,20 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        PlayerShield shield = GetComponent<PlayerShield>();
-
-        if (shield != null && shield.TryBlockHit())
-        {
-            Debug.Log("Shield blocked the collision!");
+        if (currentState != GameState.Playing)
             return;
-        }
 
-        // No shield protection. Continue with your normal collision logic.
-        GameManager.Instance.GameOver();
+        currentState = GameState.GameOver;
 
         if (PowerUpManager.Instance != null)
         {
             PowerUpManager.Instance.CancelTrafficSlow();
         }
 
-        if (currentState != GameState.Playing)
-            return;
-
-        currentState = GameState.GameOver;
-
         if (currentScore > highScore)
         {
             highScore = currentScore;
-
-            PlayerPrefs.SetInt("TrafficHighScore", highScore);
+            PlayerPrefs.SetInt(HIGH_SCORE_KEY, highScore);
             PlayerPrefs.Save();
         }
 
@@ -296,6 +284,8 @@ public class GameManager : MonoBehaviour
             gameOverHighScoreText.text = highScore.ToString();
 
         Time.timeScale = 0f;
+
+        Debug.Log("Game Over successfully executed!");
     }
 
     private void UpdateUI()

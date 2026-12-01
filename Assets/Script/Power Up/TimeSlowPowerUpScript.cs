@@ -6,11 +6,10 @@ using UnityEngine;
 )]
 public class TimeSlowPowerUpEffect : PowerUpEffect
 {
-    [Header("Slow Settings")]
-    [Range(0.05f, 1f)]
+    [Header("Time Slow Settings")]
+    [Range(0.1f, 1f)]
     public float slowFactor = 0.35f;
 
-    [Min(0.1f)]
     public float duration = 5f;
 
     public override bool Activate(PowerUpContext context)
@@ -22,6 +21,8 @@ public class TimeSlowPowerUpEffect : PowerUpEffect
             slowFactor,
             duration
         );
+
+        Debug.Log("Traffic slowed!");
 
         return true;
     }

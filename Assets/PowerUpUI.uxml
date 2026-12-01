@@ -1,0 +1,16 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="PowerUpContainer" focusable="true" style="height: 314px; width: 223px; align-items: stretch; flex-direction: column; justify-content: space-between; align-self: flex-end; top: 552px; font-size: 30px;">
+        <ui:VisualElement name="DestroyAllContainer" style="font-size: 30px;">
+            <ui:Button name="UseDestroyAllButton" text="Use Destroy All"/>
+            <ui:Label name="DestroyAllCount" text="0" style="color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="ShieldContainer">
+            <ui:Button name="UseShieldButton" text="Use Shield"/>
+            <ui:Label name="ShieldCount" text="0" style="color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="TimeSlowContainer">
+            <ui:Button name="UseTimeSlowButton" text="Use Time Slow"/>
+            <ui:Label name="TimeSlowCount" text="0" style="color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

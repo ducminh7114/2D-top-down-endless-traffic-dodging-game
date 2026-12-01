@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PowerUp_DestroyAll
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpDefinition
   displayName: DestroyAll
-  pickupSprite: {fileID: 0}
+  pickupSprite: {fileID: 6267093578556888137, guid: b3e0035d14d338c429e34ed41388958b, type: 3}
   effect: {fileID: 11400000, guid: 4efb01de36bfd8648880df4107c32bf1, type: 2}
   activationEffectPrefab: {fileID: 0}
-  buttonName: 
-  countLabelName: 
+  buttonName: UseDestroyAllButton
+  countLabelName: DestroyAllCount

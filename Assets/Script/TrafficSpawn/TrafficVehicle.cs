@@ -78,6 +78,7 @@ public class TrafficVehicle : MonoBehaviour
     private Coroutine blinkCoroutine;
     private bool turningLightStarted;
 
+    [HideInInspector] public bool carriesPowerUp;
 
     public void Initialize(
         float speed,

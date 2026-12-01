@@ -3,23 +3,22 @@ using UnityEngine;
 
 public class PlayerHealth : Health
 {
-    private void OnEnable()
+    protected override void Die()
     {
-        onDead += HandlePlayerDeath;
-    }
+        if (isDead)
+            return;
 
-    private void OnDisable()
-    {
-        onDead -= HandlePlayerDeath;
-    }
-
-    private void HandlePlayerDeath()
-    {
-        Debug.Log("Player Died");
+        Debug.Log("PlayerHealth.Die() override called!");
 
         if (GameManager.Instance != null)
         {
             GameManager.Instance.GameOver();
         }
+        else
+        {
+            Debug.LogError("GameManager.Instance is NULL!");
+        }
+
+        base.Die();
     }
 }

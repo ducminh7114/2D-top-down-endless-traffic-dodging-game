@@ -58,5 +58,15 @@ public class PowerUpDropper : MonoBehaviour
         pickup.transform.localPosition = localSpawnOffset;
 
         pickup.Initialize(selectedPowerUp);
+
+        TrafficVehicle vehicle = GetComponent<TrafficVehicle>();
+
+        if (vehicle != null)
+        {
+            vehicle.carriesPowerUp = true;
+        }
+
+        Debug.Log("Vehicle is now a power-up carrier.");
     }
+
 }

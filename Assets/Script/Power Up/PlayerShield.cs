@@ -1,17 +1,18 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class PlayerShield : MonoBehaviour
 {
-    [Header("Visual")]
+    [Header("Shield Visual")]
     public GameObject shieldVisual;
 
-    private bool shieldActive;
-    private bool consumeOnHit;
+    [Header("Shield Settings")]
+    public bool consumeOnHit = false;
 
+    private bool isActive;
     private Coroutine shieldCoroutine;
 
-    public bool IsActive => shieldActive;
+    public bool IsActive => isActive;
 
     private void Awake()
     {
@@ -21,45 +22,44 @@ public class PlayerShield : MonoBehaviour
 
     public void Activate(float duration, bool oneHitOnly)
     {
-        shieldActive = true;
         consumeOnHit = oneHitOnly;
+
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+        }
+
+        isActive = true;
 
         if (shieldVisual != null)
             shieldVisual.SetActive(true);
 
-        if (shieldCoroutine != null)
-            StopCoroutine(shieldCoroutine);
-
-        shieldCoroutine = StartCoroutine(
-            ShieldTimer(duration)
-        );
+        shieldCoroutine = StartCoroutine(ShieldDuration(duration));
     }
 
     public bool TryBlockHit()
     {
-        if (!shieldActive)
+        if (!isActive)
             return false;
 
         if (consumeOnHit)
+        {
             Deactivate();
+        }
 
         return true;
     }
 
-    private IEnumerator ShieldTimer(float duration)
+    private IEnumerator ShieldDuration(float duration)
     {
         yield return new WaitForSeconds(duration);
 
-        shieldActive = false;
-        shieldCoroutine = null;
-
-        if (shieldVisual != null)
-            shieldVisual.SetActive(false);
+        Deactivate();
     }
 
     public void Deactivate()
     {
-        shieldActive = false;
+        isActive = false;
 
         if (shieldCoroutine != null)
         {

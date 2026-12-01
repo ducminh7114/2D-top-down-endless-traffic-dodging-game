@@ -52,20 +52,30 @@ public class Health : MonoBehaviour
     }
     protected virtual void Die()
     {
-        if(isDead)
-        {
+        if (isDead)
             return;
-        }
+
         isDead = true;
 
+        Debug.Log(gameObject.name + " is dying.");
+
+        // Create explosion
         if (explosionPrefab != null)
         {
-            GameObject explosion = Instantiate(explosionPrefab, transform.position, transform.rotation);
+            GameObject explosion = Instantiate(
+                explosionPrefab,
+                transform.position,
+                transform.rotation
+            );
 
             Destroy(explosion, 1f);
-        } 
-        onDead?.Invoke();
+        }
+
+        // Schedule destruction BEFORE invoking the death event.
         Destroy(gameObject);
+
+        // Notify subscribers, such as PlayerHealth.
+        onDead?.Invoke();
     }
 
     private void Update()

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PowerUp_Shield
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpDefinition
   displayName: Shield
-  pickupSprite: {fileID: 0}
+  pickupSprite: {fileID: -3196951998779301042, guid: b3e0035d14d338c429e34ed41388958b, type: 3}
   effect: {fileID: 11400000, guid: 78881158e17fc0e46894365cfd9de7ef, type: 2}
-  activationEffectPrefab: {fileID: 0}
-  buttonName: 
-  countLabelName: 
+  activationEffectPrefab: {fileID: 5688572793509234155, guid: 71f1ed9b099eb0e4990a224dab25359a, type: 3}
+  buttonName: UseShieldButton
+  countLabelName: ShieldCount

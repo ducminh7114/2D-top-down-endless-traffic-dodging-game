@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(
-    fileName = "DestroyAllEffect",
+    fileName = "DestroyAllTrafficEffect",
     menuName = "Traffic Game/Power Ups/Effects/Destroy All"
 )]
 public class DestroyAllTrafficEffect : PowerUpEffect
@@ -19,10 +19,7 @@ public class DestroyAllTrafficEffect : PowerUpEffect
                 Destroy(vehicle.gameObject);
         }
 
-        Debug.Log(
-            "Destroy All activated! Destroyed " +
-            vehicles.Length + " vehicles."
-        );
+        Debug.Log("All traffic destroyed!");
 
         return true;
     }

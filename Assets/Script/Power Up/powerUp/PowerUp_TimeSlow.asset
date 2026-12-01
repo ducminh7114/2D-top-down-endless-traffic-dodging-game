@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PowerUp_TimeSlow
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpDefinition
   displayName: TimeSlow
-  pickupSprite: {fileID: 0}
+  pickupSprite: {fileID: -2203867198665041881, guid: afbacefd77280954286ae3a175ca85e7, type: 3}
   effect: {fileID: 11400000, guid: 5fa9d7d696c9a564b97d35315ae7bdc0, type: 2}
   activationEffectPrefab: {fileID: 0}
-  buttonName: 
-  countLabelName: 
+  buttonName: UseTimeSlowButton
+  countLabelName: TimeSlowCount

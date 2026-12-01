@@ -104,8 +104,9 @@ GameObject:
   - component: {fileID: 6329764958127437392}
   - component: {fileID: 5205478871226185749}
   - component: {fileID: 5699363056312376248}
-  - component: {fileID: 4022082336864630731}
   - component: {fileID: 6748827233263193223}
+  - component: {fileID: -611574791578385310}
+  - component: {fileID: -5333007344936325800}
   m_Layer: 6
   m_Name: Enemy 1
   m_TagString: Untagged
@@ -252,21 +253,6 @@ MonoBehaviour:
   explosionPrefab: {fileID: 5688572793509234155, guid: 71f1ed9b099eb0e4990a224dab25359a, type: 3}
   defaultHealthPoint: 1
   healthPoint: 0
---- !u!114 &4022082336864630731
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4304112757356210399}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9608aa3f38a6a9b4eb3f047f2f38bc43, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
-  health: {fileID: 5699363056312376248}
-  damage: 1
-  enemyDamage: 1
 --- !u!114 &6748827233263193223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -295,6 +281,38 @@ MonoBehaviour:
   goldenPrefab: {fileID: 6748827233263193223}
   goldCoin: {fileID: 731096363723296769}
   CoinReward: 1
+--- !u!114 &-611574791578385310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4304112757356210399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98eb91f5a57fed84f95f378068a0e99c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUpDropper
+  dropChance: 0.5
+  pickupPrefab: {fileID: 6469282992021734692, guid: 1db8592431e77944ebe052c48ba7f69f, type: 3}
+  possiblePowerUps:
+  - {fileID: 11400000, guid: 1cf66ea4ce0213545977f3e34e154fd2, type: 2}
+  localSpawnOffset: {x: 0, y: 0, z: 0}
+--- !u!114 &-5333007344936325800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4304112757356210399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9608aa3f38a6a9b4eb3f047f2f38bc43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  health: {fileID: 5699363056312376248}
+  damage: 1
+  enemyDamage: 1
 --- !u!1 &5671995856884320866
 GameObject:
   m_ObjectHideFlags: 0

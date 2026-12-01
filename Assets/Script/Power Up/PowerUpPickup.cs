@@ -1,5 +1,3 @@
-/*The pickup is separate from the traffic vehicle. A vehicle can spawn a pickup, but the pickup handles its own collision and collection.
-*/
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
@@ -12,45 +10,89 @@ public class PowerUpPickup : MonoBehaviour
 
     private void Awake()
     {
-        Collider2D pickupCollider = GetComponent<Collider2D>();
-
-        pickupCollider.isTrigger = true;
-
+        GetComponent<Collider2D>().isTrigger = true;
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
     public void Initialize(PowerUpDefinition newDefinition)
     {
         definition = newDefinition;
-        collected = false;
-        if (spriteRenderer == null)
-        {
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        }
 
-        if(spriteRenderer != null && definition != null)
-        {
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (spriteRenderer != null && definition != null)
             spriteRenderer.sprite = definition.pickupSprite;
-        }
+
+        Debug.Log($"[Pickup] Initialized: {definition?.displayName}");
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collected || definition == null) return;
-        if (other.CompareTag("Player") && other.transform.root.CompareTag("Player"))
+        Debug.Log($"[Pickup] Collision detected with: {other.name}");
+
+        if (collected)
         {
+            Debug.Log("[Pickup] Already collected.");
             return;
         }
 
-        if(PowerUpManager.Instance == null)
+        PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+
+        if (playerHealth == null)
+            playerHealth = other.GetComponentInParent<PlayerHealth>();
+
+        if (playerHealth == null)
         {
+            Debug.Log("[Pickup] No PlayerHealth found.");
             return;
         }
 
-        if(PowerUpManager.Instance.AddPowerUp(definition))
+        Debug.Log("[Pickup] PlayerHealth found!");
+
+        if (definition == null)
+        {
+            Debug.LogError("[Pickup] Definition is NULL!");
+            return;
+        }
+
+        Debug.Log($"[Pickup] Definition: {definition.displayName}");
+
+        if (PowerUpManager.Instance == null)
+        {
+            Debug.LogError("[Pickup] PowerUpManager.Instance is NULL!");
+            return;
+        }
+
+        Debug.Log("[Pickup] Calling AddPowerUp...");
+
+        bool result = PowerUpManager.Instance.AddPowerUp(definition);
+
+        Debug.Log($"[Pickup] AddPowerUp result: {result}");
+
+        if (result)
         {
             collected = true;
-            Destroy(gameObject);
+
+            Debug.Log($"[Pickup] Successfully collected: {definition.displayName}");
+
+            // Find the carrier vehicle before destroying anything.
+            TrafficVehicle carrier = GetComponentInParent<TrafficVehicle>();
+
+            if (carrier != null)
+            {
+                Debug.Log("[Pickup] Destroying entire power-up carrier vehicle.");
+                Destroy(carrier.gameObject);
+            }
+            else
+            {
+                Debug.Log("[Pickup] No carrier vehicle found. Destroying pickup only.");
+                Destroy(gameObject);
+            }
+        }
+        else
+        {
+            Debug.LogWarning("[Pickup] AddPowerUp returned FALSE!");
         }
     }
 }
