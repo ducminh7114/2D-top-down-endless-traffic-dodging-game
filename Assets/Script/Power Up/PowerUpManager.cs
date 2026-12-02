@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -79,7 +80,6 @@ public class PowerUpManager : MonoBehaviour
             if (definition == null)
                 continue;
 
-            // Find the inventory count label.
             if (!string.IsNullOrEmpty(definition.countLabelName))
             {
                 Label label = root.Q<Label>(
@@ -90,14 +90,14 @@ public class PowerUpManager : MonoBehaviour
                     countLabels[definition] = label;
             }
 
-            // Find and register the activation button.
             if (!string.IsNullOrEmpty(definition.buttonName))
             {
                 Button button = root.Q<Button>(
                     definition.buttonName
                 );
 
-                if (button != null)
+                if (button != null &&
+                    !buttonCallbacks.ContainsKey(button))
                 {
                     PowerUpDefinition selectedDefinition =
                         definition;
@@ -218,7 +218,6 @@ public class PowerUpManager : MonoBehaviour
             activationPosition
         );
 
-        // Only consume the item if activation succeeds.
         bool activated = definition.effect.Activate(context);
 
         if (!activated)
@@ -226,7 +225,6 @@ public class PowerUpManager : MonoBehaviour
 
         inventory[definition]--;
 
-        // Spawn optional visual effect at the car's position.
         if (definition.activationEffectPrefab != null)
         {
             Instantiate(
@@ -249,8 +247,18 @@ public class PowerUpManager : MonoBehaviour
 
     public void StartTrafficSlow(float slowFactor, float duration)
     {
+        if (GameManager.Instance == null ||
+            GameManager.Instance.currentState !=
+            GameManager.GameState.Playing)
+        {
+            return;
+        }
+
         if (trafficSlowCoroutine != null)
+        {
             StopCoroutine(trafficSlowCoroutine);
+            trafficSlowCoroutine = null;
+        }
 
         trafficSlowCoroutine = StartCoroutine(
             TrafficSlowRoutine(slowFactor, duration)
@@ -262,7 +270,22 @@ public class PowerUpManager : MonoBehaviour
         float duration)
     {
         TrafficTimeScale = Mathf.Clamp(
-            slowFactor, 0.05f, 1f
+            slowFactor,
+            0.05f,
+            1f
+        );
+
+        // Apply slow effect to background as well.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetBackgroundSlow(
+                TrafficTimeScale
+            );
+        }
+
+        Debug.Log(
+            "Traffic and background slowed to " +
+            (TrafficTimeScale * 100f) + "%"
         );
 
         yield return new WaitForSeconds(
@@ -270,9 +293,16 @@ public class PowerUpManager : MonoBehaviour
         );
 
         TrafficTimeScale = 1f;
+
+        // Restore background speed.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetBackgroundSlow(1f);
+        }
+
         trafficSlowCoroutine = null;
 
-        Debug.Log("Traffic slow ended.");
+        Debug.Log("Traffic and background slow ended.");
     }
 
     public void CancelTrafficSlow()
@@ -284,6 +314,12 @@ public class PowerUpManager : MonoBehaviour
         }
 
         TrafficTimeScale = 1f;
+
+        // Always restore background speed.
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.SetBackgroundSlow(1f);
+        }
     }
 
     // ----------------------------------

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="SliderVisualElement" style="flex-grow: 1;">
+        <ui:VisualElement name="SettingsVisualElement" style="flex-grow: 1; flex-direction: column; align-items: stretch; justify-content: center; align-self: center; width: 354px;">
+            <ui:Slider label="FollowSpeedSlider" value="42" high-value="100" name="FollowSpeedSlider" style="height: 60px; width: 440px; font-size: 20px; color: rgb(255, 255, 255);"/>
+            <ui:Slider label="ScoreIntervalSlider" value="42" high-value="100" name="ScoreIntervalSlider" style="color: rgb(255, 255, 255);"/>
+            <ui:Slider label="TransitionDurationSlider" value="42" high-value="100" name="TransitionDurationSlider" style="color: rgb(255, 255, 255);"/>
+            <ui:Slider label="MasterVolumeSlider" value="42" high-value="100" name="MasterVolumeSlider" style="-unity-text-outline-color: rgb(255, 255, 255); color: rgb(255, 255, 255);"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="ButtonVisualElement" style="flex-grow: 1; flex-direction: column; align-items: flex-end; justify-content: flex-end; align-self: stretch; position: absolute; height: 273px; width: 715px; top: 1007px;">
+        <ui:Button text="Save" name="SaveButton" style="width: 200px; height: 100px; font-size: 30px;"/>
+        <ui:Button text="Back" name="BackButton" style="width: 200px; height: 100px; font-size: 30px;"/>
+    </ui:VisualElement>
+</ui:UXML>

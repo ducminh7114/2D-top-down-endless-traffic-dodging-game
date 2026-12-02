@@ -514,7 +514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficVehicle
   lanesOccupied: 1
-  vehicleLength: 6
+  vehicleLength: 12
   turnDirection: 0
   laneChangeDelay: 1
   laneChangeDuration: 1
@@ -523,10 +523,13 @@ MonoBehaviour:
   RightHeadlight: {fileID: 0}
   LeftHeadlight: {fileID: 0}
   blinkInterval: 0.3
+  goldenChance: 0.01
+  canBecomeGolden: 0
   isGolden: 0
-  GoldColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  vehicleRenderer: {fileID: 0}
+  goldenPrefab: {fileID: 0}
+  goldCoin: {fileID: 0}
   CoinReward: 1
+  carriesPowerUp: 0
 --- !u!1 &8377065982000408317
 GameObject:
   m_ObjectHideFlags: 0

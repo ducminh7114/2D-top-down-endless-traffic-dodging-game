@@ -67,11 +67,11 @@ public class TrafficSpawner : MonoBehaviour
 
     [Header("Dynamic Difficulty")]
     [Min(0.1f)]
-    public float trafficSpeed = 8f;
-    public float spawnInterval = 0.5f;
-    public float uniqueCarChance = 0.1f;
+    [HideInInspector] public float trafficSpeed = 8f;
+    [HideInInspector] public float spawnInterval = 0.5f;
+    [HideInInspector] public float uniqueCarChance = 0.1f;
 
-
+    
 
     public void SetDifficulty(
     float newTrafficSpeed,

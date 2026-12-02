@@ -9,7 +9,6 @@ public class ScrollingBG : MonoBehaviour
 
     [Header("Reposition Settings")]
     public float backgroundHeight = 20f;
-
     public float recycleY = -15f;
 
     [Header("Speed")]
@@ -17,6 +16,7 @@ public class ScrollingBG : MonoBehaviour
     public float maximumSpeed = 0.5f;
 
     private float currentSpeed;
+    private float speedMultiplier = 1f;
 
     private void Start()
     {
@@ -38,6 +38,7 @@ public class ScrollingBG : MonoBehaviour
 
         bg.position += Vector3.down *
                        currentSpeed *
+                       speedMultiplier *
                        Time.deltaTime;
     }
 
@@ -46,7 +47,6 @@ public class ScrollingBG : MonoBehaviour
         if (background1 == null || background2 == null)
             return;
 
-        // Background 1 reaches the bottom.
         if (background1.position.y <= recycleY)
         {
             background1.position = new Vector3(
@@ -56,7 +56,6 @@ public class ScrollingBG : MonoBehaviour
             );
         }
 
-        // Background 2 reaches the bottom.
         if (background2.position.y <= recycleY)
         {
             background2.position = new Vector3(
@@ -79,5 +78,10 @@ public class ScrollingBG : MonoBehaviour
     public void SetSpeed(float newSpeed)
     {
         currentSpeed = newSpeed;
+    }
+
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        speedMultiplier = Mathf.Max(0f, multiplier);
     }
 }

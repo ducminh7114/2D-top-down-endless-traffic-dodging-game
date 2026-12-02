@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b0528a3c62483548b1def34bbe683ca, type: 3}
   m_Name: ShieldEffect
   m_EditorClassIdentifier: Assembly-CSharp::ShieldPowerUpEffect
-  duration: 8
-  oneHitOnly: 0
+  duration: 100
+  oneHitOnly: 1

@@ -63,6 +63,11 @@ public class GameManager : MonoBehaviour
     private Button mainMenuButton;
     private Button deleteAllDataButton;
 
+    [Header("Pause Menu")]
+    public PauseMenuUI pauseMenuUI;
+
+    private Button pauseButton;
+
     private float scoreTimer;
 
     public int currentScore { get; private set; }
@@ -72,6 +77,10 @@ public class GameManager : MonoBehaviour
     public float CurrentTrafficSpeed { get; private set; }
     public float CurrentSpawnInterval { get; private set; }
     public float UniqueCarChance { get; private set; }
+
+    // Traffic slow settings
+    private float trafficSlowFactor = 1f;
+    private bool isTrafficSlowed;
 
     private void Awake()
     {
@@ -99,7 +108,6 @@ public class GameManager : MonoBehaviour
 
         VisualElement root = uiDocument.rootVisualElement;
 
-        // Retrieve UXML elements by their names.
         coinText = root.Q<Label>("CoinText");
         scoreText = root.Q<Label>("ScoreText");
         highScoreText = root.Q<Label>("HighScoreText");
@@ -124,7 +132,12 @@ public class GameManager : MonoBehaviour
 
         if (deleteAllDataButton != null)
             deleteAllDataButton.clicked += DeleteAllData;
-        
+
+        pauseButton = root.Q<Button>("PauseButton");
+
+        if (pauseButton != null)
+            pauseButton.clicked += OpenPauseMenu;
+
         UpdateUI();
     }
 
@@ -138,6 +151,9 @@ public class GameManager : MonoBehaviour
 
         if (deleteAllDataButton != null)
             deleteAllDataButton.clicked -= DeleteAllData;
+
+        if (pauseButton != null)
+            pauseButton.clicked -= OpenPauseMenu;
     }
 
     private void Start()
@@ -165,9 +181,8 @@ public class GameManager : MonoBehaviour
     public void AddCoins(int amount)
     {
         if (amount <= 0)
-        {
             return;
-        }
+
         totalCoins += amount;
 
         SavePlayerData();
@@ -200,6 +215,13 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Playing;
 
         Time.timeScale = 1f;
+
+        // Reset slow effect
+        isTrafficSlowed = false;
+        trafficSlowFactor = 1f;
+
+        if (scrollingBG != null)
+            scrollingBG.SetSpeedMultiplier(1f);
 
         if (gameOverPanel != null)
             gameOverPanel.style.display = DisplayStyle.None;
@@ -244,14 +266,64 @@ public class GameManager : MonoBehaviour
         if (scrollingBG != null)
         {
             scrollingBG.SetBackgroundSpeed(Difficulty01);
+
+            // Maintain slow effect when difficulty changes
+            scrollingBG.SetSpeedMultiplier(
+                isTrafficSlowed ? trafficSlowFactor : 1f
+            );
         }
 
-        // Update day/night environment based on current score.
         if (dayNightManager != null)
         {
             dayNightManager.CheckScore(currentScore);
         }
     }
+
+    // =====================================
+    // TRAFFIC SLOW POWER-UP
+    // =====================================
+
+    public void StartTrafficSlow(float slowFactor, float duration)
+    {
+        if (currentState != GameState.Playing)
+            return;
+
+        trafficSlowFactor = Mathf.Clamp(slowFactor, 0.1f, 1f);
+        isTrafficSlowed = true;
+
+        // Slow down background
+        if (scrollingBG != null)
+        {
+            scrollingBG.SetSpeedMultiplier(trafficSlowFactor);
+        }
+
+        Debug.Log("Traffic and background slowed!");
+    }
+
+    public void StopTrafficSlow()
+    {
+        isTrafficSlowed = false;
+        trafficSlowFactor = 1f;
+
+        if (scrollingBG != null)
+        {
+            scrollingBG.SetSpeedMultiplier(1f);
+        }
+
+        Debug.Log("Traffic and background speed restored!");
+    }
+
+    public bool IsTrafficSlowed()
+    {
+        return isTrafficSlowed;
+    }
+
+    public float GetTrafficSlowFactor()
+    {
+        return trafficSlowFactor;
+    }
+
+    // =====================================
 
     public void GameOver()
     {
@@ -264,6 +336,8 @@ public class GameManager : MonoBehaviour
         {
             PowerUpManager.Instance.CancelTrafficSlow();
         }
+
+        StopTrafficSlow();
 
         if (currentScore > highScore)
         {
@@ -316,6 +390,21 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
+    public void OpenPauseMenu()
+    {
+        if (currentState != GameState.Playing)
+            return;
+
+        if (pauseMenuUI != null)
+        {
+            pauseMenuUI.OpenPauseMenu();
+        }
+        else
+        {
+            Debug.LogWarning("GameManager: PauseMenuUI is not assigned!");
+        }
+    }
+
     public void DeleteAllData()
     {
         PlayerPrefs.DeleteKey(HIGH_SCORE_KEY);
@@ -330,5 +419,13 @@ public class GameManager : MonoBehaviour
         UpdateUI();
 
         Debug.LogError("ALL DATA HAS BEEN DELETED");
+    }
+
+    public void SetBackgroundSlow(float multiplier)
+    {
+        if (scrollingBG == null)
+            return;
+
+        scrollingBG.SetSpeedMultiplier(multiplier);
     }
 }
