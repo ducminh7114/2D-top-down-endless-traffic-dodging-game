@@ -54,14 +54,9 @@ public class GameManager : MonoBehaviour
 
     private Label scoreText;
     private Label highScoreText;
-    private Label gameOverScoreText;
-    private Label gameOverHighScoreText;
 
-    private VisualElement gameOverPanel;
-
-    private Button restartButton;
-    private Button mainMenuButton;
-    private Button deleteAllDataButton;
+    [Header("Game Over UI")]
+    public GameOverUI gameOverUI;
 
     [Header("Pause Menu")]
     public PauseMenuUI pauseMenuUI;
@@ -102,38 +97,14 @@ public class GameManager : MonoBehaviour
 
         if (uiDocument == null)
         {
-            Debug.LogError("GameManager: UIDocument not assigned!");
+            Debug.LogError(
+                "GameManager: InGame UIDocument not assigned!"
+            );
+
             return;
         }
 
-        VisualElement root = uiDocument.rootVisualElement;
-
-        coinText = root.Q<Label>("CoinText");
-        scoreText = root.Q<Label>("ScoreText");
-        highScoreText = root.Q<Label>("HighScoreText");
-
-        gameOverScoreText = root.Q<Label>("GameOverScoreText");
-        gameOverHighScoreText = root.Q<Label>("GameOverHighScoreText");
-
-        gameOverPanel = root.Q<VisualElement>("gameOverPanel");
-
-        restartButton = root.Q<Button>("RestartButton");
-        mainMenuButton = root.Q<Button>("MainMenuButton");
-        deleteAllDataButton = root.Q<Button>("DeleteAllDataButton");
-
-        if (restartButton != null)
-            restartButton.clicked += RestartGame;
-
-        if (mainMenuButton != null)
-            mainMenuButton.clicked += ReturnToMainMenu;
-
-        if (gameOverPanel != null)
-            gameOverPanel.style.display = DisplayStyle.None;
-
-        if (deleteAllDataButton != null)
-            deleteAllDataButton.clicked += DeleteAllData;
-
-        pauseButton = root.Q<Button>("PauseButton");
+        RefreshUIReferences();
 
         if (pauseButton != null)
             pauseButton.clicked += OpenPauseMenu;
@@ -143,15 +114,6 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
-        if (restartButton != null)
-            restartButton.clicked -= RestartGame;
-
-        if (mainMenuButton != null)
-            mainMenuButton.clicked -= ReturnToMainMenu;
-
-        if (deleteAllDataButton != null)
-            deleteAllDataButton.clicked -= DeleteAllData;
-
         if (pauseButton != null)
             pauseButton.clicked -= OpenPauseMenu;
     }
@@ -176,6 +138,23 @@ public class GameManager : MonoBehaviour
         PlayerPrefs.SetInt(COINS_KEY, totalCoins);
 
         PlayerPrefs.Save();
+    }
+
+    public void RefreshUIReferences()
+    {
+        if (uiDocument == null)
+            return;
+
+        VisualElement root =
+            uiDocument.rootVisualElement;
+
+        coinText = root.Q<Label>("CoinText");
+        scoreText = root.Q<Label>("ScoreText");
+        highScoreText = root.Q<Label>("HighScoreText");
+
+        pauseButton = root.Q<Button>("PauseButton");
+
+        Debug.Log("GameManager: HUD references refreshed.");
     }
 
     public void AddCoins(int amount)
@@ -223,8 +202,8 @@ public class GameManager : MonoBehaviour
         if (scrollingBG != null)
             scrollingBG.SetSpeedMultiplier(1f);
 
-        if (gameOverPanel != null)
-            gameOverPanel.style.display = DisplayStyle.None;
+        if (gameOverUI != null)
+            gameOverUI.Hide();
 
         UpdateDifficulty();
         UpdateUI();
@@ -323,7 +302,6 @@ public class GameManager : MonoBehaviour
         return trafficSlowFactor;
     }
 
-    // =====================================
 
     public void GameOver()
     {
@@ -333,29 +311,32 @@ public class GameManager : MonoBehaviour
         currentState = GameState.GameOver;
 
         if (PowerUpManager.Instance != null)
-        {
             PowerUpManager.Instance.CancelTrafficSlow();
-        }
 
         StopTrafficSlow();
 
         if (currentScore > highScore)
         {
             highScore = currentScore;
-            PlayerPrefs.SetInt(HIGH_SCORE_KEY, highScore);
-            PlayerPrefs.Save();
+            SavePlayerData();
         }
 
         UpdateUI();
 
-        if (gameOverPanel != null)
-            gameOverPanel.style.display = DisplayStyle.Flex;
-
-        if (gameOverScoreText != null)
-            gameOverScoreText.text = currentScore.ToString();
-
-        if (gameOverHighScoreText != null)
-            gameOverHighScoreText.text = highScore.ToString();
+        // Display the separate Game Over UI.
+        if (gameOverUI != null)
+        {
+            gameOverUI.Show(
+                currentScore,
+                highScore
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "GameManager: GameOverUI is not assigned!"
+            );
+        }
 
         Time.timeScale = 0f;
 
@@ -364,11 +345,20 @@ public class GameManager : MonoBehaviour
 
     private void UpdateUI()
     {
+        // Recover references if the UI was rebuilt.
+        if (uiDocument != null &&
+            (coinText == null ||
+             scoreText == null ||
+             highScoreText == null))
+        {
+            RefreshUIReferences();
+        }
+
         if (scoreText != null)
             scoreText.text = currentScore.ToString();
 
         if (highScoreText != null)
-            highScoreText.text = " " + highScore;
+            highScoreText.text = highScore.ToString();
 
         if (coinText != null)
             coinText.text = totalCoins.ToString();
@@ -404,7 +394,6 @@ public class GameManager : MonoBehaviour
             Debug.LogWarning("GameManager: PauseMenuUI is not assigned!");
         }
     }
-
     public void DeleteAllData()
     {
         PlayerPrefs.DeleteKey(HIGH_SCORE_KEY);
@@ -418,7 +407,13 @@ public class GameManager : MonoBehaviour
 
         UpdateUI();
 
-        Debug.LogError("ALL DATA HAS BEEN DELETED");
+        if (currentState == GameState.GameOver &&
+            gameOverUI != null)
+        {
+            gameOverUI.Show(currentScore, highScore);
+        }
+
+        Debug.LogWarning("ALL DATA HAS BEEN DELETED");
     }
 
     public void SetBackgroundSlow(float multiplier)

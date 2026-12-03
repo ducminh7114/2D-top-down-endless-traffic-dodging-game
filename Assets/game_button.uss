@@ -1,0 +1,14 @@
+
+
+.gameButton:hover {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_89");
+}
+
+.gameButton:active {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_89");
+}
+
+.gameButton {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-5960030357524467174&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_88");
+    color: rgb(255, 255, 255);
+}

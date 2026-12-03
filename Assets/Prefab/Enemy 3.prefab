@@ -275,7 +275,7 @@ MonoBehaviour:
   RightHeadlight: {fileID: 0}
   LeftHeadlight: {fileID: 0}
   blinkInterval: 0.3
-  goldenChance: 0.5
+  goldenChance: 0.1
   canBecomeGolden: 1
   isGolden: 0
   goldenPrefab: {fileID: 6748827233263193223}
@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98eb91f5a57fed84f95f378068a0e99c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpDropper
-  dropChance: 0.2
+  dropChance: 0.05
   pickupPrefab: {fileID: 5786990899657640402, guid: 2ff0212b0981bb947a9ed22673f91074, type: 3}
   possiblePowerUps:
   - {fileID: 11400000, guid: 2d3b071aaa8e2bf44ab282d8fdedd673, type: 2}

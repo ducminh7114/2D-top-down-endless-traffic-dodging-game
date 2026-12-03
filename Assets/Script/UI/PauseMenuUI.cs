@@ -207,9 +207,7 @@ public class PauseMenuUI : MonoBehaviour
             pausePanel.style.display = DisplayStyle.None;
 
         if (countdownLabel != null)
-        {
             countdownLabel.style.display = DisplayStyle.Flex;
-        }
 
         float remainingTime = resumeDelay;
 
@@ -222,14 +220,21 @@ public class PauseMenuUI : MonoBehaviour
             }
 
             yield return new WaitForSecondsRealtime(1f);
-
             remainingTime -= 1f;
         }
 
         if (countdownLabel != null)
             countdownLabel.style.display = DisplayStyle.None;
 
+        // Restore the HUD and other documents.
         RestoreOtherDocuments();
+
+        // Allow UI Toolkit to rebuild its visual trees.
+        yield return null;
+
+        // Reacquire HUD references and refresh their values.
+        if (GameManager.Instance != null)
+            GameManager.Instance.RefreshUIReferences();
 
         Time.timeScale = 1f;
 

@@ -438,10 +438,13 @@ MonoBehaviour:
   RightHeadlight: {fileID: 6971017170211145895}
   LeftHeadlight: {fileID: 6868058182838416109}
   blinkInterval: 0.3
+  goldenChance: 0.01
+  canBecomeGolden: 0
   isGolden: 0
-  GoldColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  vehicleRenderer: {fileID: 0}
+  goldenPrefab: {fileID: 0}
+  goldCoin: {fileID: 0}
   CoinReward: 1
+  carriesPowerUp: 0
 --- !u!1 &5908657799961630065
 GameObject:
   m_ObjectHideFlags: 0

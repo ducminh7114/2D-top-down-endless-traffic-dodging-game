@@ -262,6 +262,75 @@ Transform:
   - {fileID: 1855959082}
   m_Father: {fileID: 68119515}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &540106445
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 540106448}
+  - component: {fileID: 540106447}
+  - component: {fileID: 540106446}
+  m_Layer: 0
+  m_Name: GameOverUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &540106446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540106445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bccd7e19359be6d4ca85b785505f2bb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
+  uiDocument: {fileID: 540106447}
+--- !u!114 &540106447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540106445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 342264b450a064c428f070671cfa163a, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: babc4a0284912884b9375bf13280cf5c, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &540106448
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540106445}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.14, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &688022628
 GameObject:
   m_ObjectHideFlags: 0
@@ -623,7 +692,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &878125238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -690,8 +759,8 @@ MonoBehaviour:
   mainMenuSceneName: MainMenu
   scorePerSecond: 10
   baseTrafficSpeed: 1.5
-  maximumTrafficSpeed: 3
-  baseSpawnInterval: 2
+  maximumTrafficSpeed: 3.5
+  baseSpawnInterval: 3
   minimumSpawnInterval: 1
   baseUniqueCarChance: 0.05
   maximumUniqueCarChance: 0.3
@@ -700,6 +769,7 @@ MonoBehaviour:
   scrollingBG: {fileID: 68119516}
   dayNightManager: {fileID: 821022874}
   uiDocument: {fileID: 1029063526}
+  gameOverUI: {fileID: 540106446}
   pauseMenuUI: {fileID: 1272958262}
 --- !u!4 &905851402
 Transform:
@@ -732,7 +802,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1026593516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -787,7 +857,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1029063526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -862,13 +932,13 @@ MonoBehaviour:
   - 1.25
   spawnY: 8
   despawnY: -8
-  minSpawnYOffset: -1
-  maxSpawnYOffset: 1
+  minSpawnYOffset: -0.7
+  maxSpawnYOffset: 0.7
   minimumGap: 1
   laneFillChance: 0.65
   lookAheadWaves: 8
   generationAttempts: 140
-  maxLaneChangesBetweenWaves: 1
+  maxLaneChangesBetweenWaves: 2
   initialLaneChangeAllowance: 3
   playerStartingLane: 1
   vehicles:
@@ -1119,7 +1189,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1272958260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2337,3 +2407,4 @@ SceneRoots:
   - {fileID: 1026593517}
   - {fileID: 1272958261}
   - {fileID: 1592888494}
+  - {fileID: 540106448}

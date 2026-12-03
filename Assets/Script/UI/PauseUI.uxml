@@ -1,8 +1,9 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="PausePanel" style="flex-grow: 1; flex-direction: column; align-items: center; justify-content: center; align-self: stretch;">
-        <ui:Button text="Continue" name="ContinueButton" style="width: 200px; height: 80px; font-size: 25px;"/>
-        <ui:Button text="Settings" name="SettingsButton" style="width: 200px; height: 80px; top: 20px; font-size: 25px;"/>
-        <ui:Button text="Back to main menu&#10;" name="MainMenuButton" style="width: 200px; height: 80px; top: 40px; font-size: 25px; white-space: normal; -unity-text-align: upper-center;"/>
+    <ui:VisualElement name="PausePanel" style="flex-grow: 1; flex-direction: column; align-items: center; justify-content: center; align-self: center;">
+        <ui:Image name="Background" style="background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=2491128980637532833&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_59&quot;); height: 468px; width: 384px; position: absolute; top: 435px; -unity-background-image-tint-color: rgb(255, 255, 255);"/>
+        <ui:Button text="" name="ContinueButton" style="width: 200px; height: 80px; font-size: 25px; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-3804616350149020081&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_57&quot;);"/>
+        <ui:Button text="" name="SettingsButton" style="width: 200px; height: 80px; top: 20px; font-size: 25px; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-3777024388529957586&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_68&quot;);"/>
+        <ui:Button text="" name="MainMenuButton" style="width: 200px; height: 80px; top: 40px; font-size: 25px; white-space: normal; -unity-text-align: upper-center; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-6316473585962384903&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_78&quot;);"/>
     </ui:VisualElement>
     <ui:Label text="" name="CountdownLabel" style="position: absolute; top: 611px; left: auto; height: 138px; width: 169px; white-space: normal; text-overflow: ellipsis; -unity-text-align: middle-center; font-size: 30px; align-self: center;"/>
 </ui:UXML>
