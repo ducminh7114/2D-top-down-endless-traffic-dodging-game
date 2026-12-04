@@ -1,16 +1,26 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="PowerUpContainer" focusable="true" style="height: 314px; width: 223px; align-items: stretch; flex-direction: column; justify-content: space-between; align-self: flex-end; top: 552px; font-size: 30px;">
+    <Style src="project://database/Assets/Button_Icon.uss?fileID=7433441132597879392&amp;guid=7430ae78ca4e4f84a880de12a5b17723&amp;type=3#Button_Icon"/>
+    <Style src="project://database/Assets/Button_Icon_2.uss?fileID=7433441132597879392&amp;guid=14fdd11fd887c434abad68a7a2885323&amp;type=3#Button_Icon_2"/>
+    <Style src="project://database/Assets/Textbox.uss?fileID=7433441132597879392&amp;guid=dc8086c91f2aef04b9b7e7120c1630a5&amp;type=3#Textbox"/>
+    <ui:VisualElement name="PowerUpContainer" focusable="true" style="height: 574px; width: 124px; align-items: center; flex-direction: column; justify-content: flex-start; align-self: flex-end; top: 470px; font-size: 30px; background-image: none; left: auto;">
+        <ui:Image style="height: 597px; width: 264px; position: absolute; top: -80px; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=2491128980637532833&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_59&quot;); left: auto; right: -108px;"/>
         <ui:VisualElement name="DestroyAllContainer" style="font-size: 30px;">
-            <ui:Button name="UseDestroyAllButton" text="Use Destroy All"/>
-            <ui:Label name="DestroyAllCount" text="0" style="color: rgb(255, 255, 255);"/>
+            <ui:Button name="UseDestroyAllButton" text="" icon-image="" class="Button_Icon_2" style="width: 100px; height: 100px; background-color: rgba(0, 0, 0, 0); visibility: visible; display: flex; overflow: hidden; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(169, 169, 169); font-size: 0; align-self: center; justify-content: space-between; flex-direction: column; align-items: center;">
+                <ui:Image style="background-image: url(&quot;project://database/Assets/Prefab/Power%20up/Asset3/Icons_RPG.png?fileID=6267093578556888137&amp;guid=b3e0035d14d338c429e34ed41388958b&amp;type=3#Icons_RPG_63&quot;); height: 55px; width: 65px;"/>
+            </ui:Button>
+            <ui:Label name="DestroyAllCount" text="0" class="textbox" style="color: rgb(255, 255, 255); -unity-text-align: upper-center;"/>
         </ui:VisualElement>
         <ui:VisualElement name="ShieldContainer">
-            <ui:Button name="UseShieldButton" text="Use Shield"/>
-            <ui:Label name="ShieldCount" text="0" style="color: rgb(255, 255, 255);"/>
+            <ui:Button name="UseShieldButton" text="" class="Button_Icon_2" style="width: 100px; height: 100px; background-color: rgba(188, 188, 188, 0); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-left-color: rgba(149, 149, 149, 0); border-right-color: rgba(149, 149, 149, 0); border-top-color: rgba(149, 149, 149, 0); border-bottom-color: rgb(169, 169, 169); align-items: center; justify-content: space-between; align-self: center;">
+                <ui:Image style="background-image: url(&quot;project://database/Assets/Prefab/Power%20up/Asset3/Icons_RPG.png?fileID=-3196951998779301042&amp;guid=b3e0035d14d338c429e34ed41388958b&amp;type=3#Icons_RPG_1&quot;); height: 55px; width: 65px;"/>
+            </ui:Button>
+            <ui:Label name="ShieldCount" text="0" class="textbox" style="color: rgb(255, 255, 255); -unity-text-align: upper-center;"/>
         </ui:VisualElement>
         <ui:VisualElement name="TimeSlowContainer">
-            <ui:Button name="UseTimeSlowButton" text="Use Time Slow"/>
-            <ui:Label name="TimeSlowCount" text="0" style="color: rgb(255, 255, 255);"/>
+            <ui:Button name="UseTimeSlowButton" text="" class="Button_Icon_2" style="width: 100px; height: 100px; background-color: rgba(188, 188, 188, 0); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-left-color: rgba(192, 192, 192, 0); border-right-color: rgba(192, 192, 192, 0); border-top-color: rgba(192, 192, 192, 0); border-bottom-color: rgb(192, 192, 192); justify-content: space-between; align-self: center; align-items: center;">
+                <ui:Image style="background-image: url(&quot;project://database/Assets/Prefab/Power%20up/Asset3/Icons_Software.png?fileID=-695468942802281123&amp;guid=afbacefd77280954286ae3a175ca85e7&amp;type=3#Icons_Software_104&quot;); height: 55px; width: 65px;"/>
+            </ui:Button>
+            <ui:Label name="TimeSlowCount" text="0" class="textbox" style="color: rgb(255, 255, 255); -unity-text-align: upper-center;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

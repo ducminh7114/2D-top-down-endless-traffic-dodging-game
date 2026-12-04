@@ -1,0 +1,24 @@
+:root {
+}
+
+.Button_Icon_2:Active {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-5960030357524467174&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_88");
+    -unity-font-style: bold;
+    color: rgb(220, 220, 220);
+    font-size: 30px;
+}
+
+.Button_Icon_2:hover {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-5960030357524467174&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_88");
+    -unity-font-style: bold;
+    color: rgb(220, 220, 220);
+    font-size: 30px;
+}
+
+.Button_Icon_2 {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_89");
+    color: rgb(220, 220, 220);
+    -unity-font-style: bold;
+    font-size: 30px;
+    -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
+}

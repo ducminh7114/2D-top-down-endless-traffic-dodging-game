@@ -1,0 +1,6 @@
+.textbox {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-5960030357524467174&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_88");
+    color: rgb(220, 220, 220);
+    -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
+    font-size: 30px;
+}
