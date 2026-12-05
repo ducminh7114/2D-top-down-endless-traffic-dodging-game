@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4061a9f67a83c54aa7ae1a861565fe2, type: 3}
+  m_Name: PowerUp_DestroyAll
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUpDefinition
+  displayName: DestroyAll
+  pickupSprite: {fileID: 6267093578556888137, guid: b3e0035d14d338c429e34ed41388958b, type: 3}
+  effect: {fileID: 11400000, guid: 4efb01de36bfd8648880df4107c32bf1, type: 2}
+  activationEffectPrefab: {fileID: 2304048802440551135, guid: bb7db9429fd4ac24cb53a26e11adf187, type: 3}
+  buttonName: UseDestroyAllButton
+  countLabelName: DestroyAllCount

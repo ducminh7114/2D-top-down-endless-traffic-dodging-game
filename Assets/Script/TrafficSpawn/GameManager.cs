@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
@@ -62,6 +63,15 @@ public class GameManager : MonoBehaviour
     public PauseMenuUI pauseMenuUI;
 
     private Button pauseButton;
+
+    [Header("Game Over Hide UI:")]
+
+    [Header("UI Documents To Hide")]
+    public List<UIDocument> documentsToHide =
+        new List<UIDocument>();
+
+    private Dictionary<UIDocument, bool> documentStates =
+    new Dictionary<UIDocument, bool>();
 
     private float scoreTimer;
 
@@ -321,6 +331,8 @@ public class GameManager : MonoBehaviour
             SavePlayerData();
         }
 
+        HideOtherDocuments();
+
         UpdateUI();
 
         // Display the separate Game Over UI.
@@ -422,5 +434,30 @@ public class GameManager : MonoBehaviour
             return;
 
         scrollingBG.SetSpeedMultiplier(multiplier);
+    }
+
+    private void HideOtherDocuments()
+    {
+        documentStates.Clear();
+
+        foreach (UIDocument document in documentsToHide)
+        {
+            if (document == null || document == uiDocument)
+                continue;
+
+            if (gameOverUI != null &&
+                document == gameOverUI.GetComponent<UIDocument>())
+                continue;
+
+            if (!documentStates.ContainsKey(document))
+            {
+                documentStates.Add(
+                    document,
+                    document.enabled
+                );
+
+                document.enabled = false;
+            }
+        }
     }
 }

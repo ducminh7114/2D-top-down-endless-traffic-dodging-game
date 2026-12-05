@@ -9,6 +9,10 @@ public class PlayerShield : MonoBehaviour
     [Header("Shield Settings")]
     public bool consumeOnHit = false;
 
+    [Header("Shield Deactivation Effect")]
+    public GameObject shieldDeactivateEffect;
+    public float effectLifetime = 2f;
+
     private bool isActive;
     private Coroutine shieldCoroutine;
 
@@ -59,6 +63,9 @@ public class PlayerShield : MonoBehaviour
 
     public void Deactivate()
     {
+        if (!isActive)
+            return;
+
         isActive = false;
 
         if (shieldCoroutine != null)
@@ -69,5 +76,16 @@ public class PlayerShield : MonoBehaviour
 
         if (shieldVisual != null)
             shieldVisual.SetActive(false);
+
+        if (shieldDeactivateEffect != null)
+        {
+            GameObject effect = Instantiate(
+                shieldDeactivateEffect,
+                transform.position,
+                Quaternion.identity
+            );
+
+            Destroy(effect, effectLifetime);
+        }
     }
 }

@@ -11,41 +11,60 @@ public class MainMenuUI : MonoBehaviour
     [Header("UI Document")]
     public UIDocument uiDocument;
 
+    [Header("Settings Reference")]
+    public SettingsUI settingsUI;
+
     private Label highScoreText;
 
     private Button startButton;
     private Button settingsButton;
     private Button quitButton;
-    private Button backButton;
 
-    private VisualElement mainMenuPanel;
-    private VisualElement settingsPanel;
+    private VisualElement root;
+
+    private bool initialized;
 
     private void OnEnable()
+    {
+        InitializeUI();
+    }
+
+    private void OnDisable()
+    {
+        UnregisterEvents();
+    }
+
+    // ----------------------------------
+    // INITIALIZE UI
+    // ----------------------------------
+
+    private void InitializeUI()
     {
         if (uiDocument == null)
             uiDocument = GetComponent<UIDocument>();
 
         if (uiDocument == null)
         {
-            Debug.LogError("MainMenuManager: UIDocument not assigned!");
+            Debug.LogError("MainMenuUI: UIDocument not assigned!");
             return;
         }
 
-        VisualElement root = uiDocument.rootVisualElement;
+        root = uiDocument.rootVisualElement;
 
-        // Get UI elements
+        // Find UI elements.
         highScoreText = root.Q<Label>("HighScoreText");
 
         startButton = root.Q<Button>("StartButton");
         settingsButton = root.Q<Button>("SettingsButton");
         quitButton = root.Q<Button>("QuitButton");
-        backButton = root.Q<Button>("BackButton");
 
-        mainMenuPanel = root.Q<VisualElement>("MainMenuPanel");
-        settingsPanel = root.Q<VisualElement>("SettingsPanel");
+        // Connect Settings UI.
+        if (settingsUI != null)
+        {
+            settingsUI.backDocument = uiDocument;
+        }
 
-        // Register button events
+        // Register button events.
         if (startButton != null)
             startButton.clicked += StartGame;
 
@@ -55,20 +74,19 @@ public class MainMenuUI : MonoBehaviour
         if (quitButton != null)
             quitButton.clicked += QuitGame;
 
-        if (backButton != null)
-            backButton.clicked += CloseSettings;
-
-        // Initial UI setup
-        if (settingsPanel != null)
-            settingsPanel.style.display = DisplayStyle.None;
-
-        if (mainMenuPanel != null)
-            mainMenuPanel.style.display = DisplayStyle.Flex;
+        // Initial UI setup.
+        root.style.display = DisplayStyle.Flex;
 
         UpdateHighScore();
+
+        initialized = true;
     }
 
-    private void OnDisable()
+    // ----------------------------------
+    // UNREGISTER EVENTS
+    // ----------------------------------
+
+    private void UnregisterEvents()
     {
         if (startButton != null)
             startButton.clicked -= StartGame;
@@ -79,17 +97,30 @@ public class MainMenuUI : MonoBehaviour
         if (quitButton != null)
             quitButton.clicked -= QuitGame;
 
-        if (backButton != null)
-            backButton.clicked -= CloseSettings;
+        initialized = false;
     }
+
+    // ----------------------------------
+    // UPDATE HIGH SCORE
+    // ----------------------------------
 
     private void UpdateHighScore()
     {
-        int highScore = PlayerPrefs.GetInt("TrafficHighScore", 0);
+        int highScore = PlayerPrefs.GetInt(
+            "TrafficHighScore",
+            0
+        );
 
         if (highScoreText != null)
-            highScoreText.text = "HIGH SCORE: " + highScore;
+        {
+            highScoreText.text =
+                "HIGH SCORE: " + highScore;
+        }
     }
+
+    // ----------------------------------
+    // START GAME
+    // ----------------------------------
 
     public void StartGame()
     {
@@ -98,23 +129,43 @@ public class MainMenuUI : MonoBehaviour
         SceneManager.LoadScene(gameSceneName);
     }
 
+    // ----------------------------------
+    // OPEN SETTINGS
+    // ----------------------------------
+
     public void OpenSettings()
     {
-        if (mainMenuPanel != null)
-            mainMenuPanel.style.display = DisplayStyle.None;
+        if (settingsUI == null)
+        {
+            Debug.LogError(
+                "MainMenuUI: SettingsUI reference is missing!"
+            );
+            return;
+        }
 
-        if (settingsPanel != null)
-            settingsPanel.style.display = DisplayStyle.Flex;
+        // Hide Main Menu.
+        if (root != null)
+            root.style.display = DisplayStyle.None;
+
+        // Open separate Settings UI.
+        settingsUI.OpenSettings();
     }
 
-    public void CloseSettings()
+    // ----------------------------------
+    // RETURN TO MAIN MENU
+    // ----------------------------------
+
+    public void ShowMainMenu()
     {
-        if (settingsPanel != null)
-            settingsPanel.style.display = DisplayStyle.None;
+        if (root != null)
+            root.style.display = DisplayStyle.Flex;
 
-        if (mainMenuPanel != null)
-            mainMenuPanel.style.display = DisplayStyle.Flex;
+        UpdateHighScore();
     }
+
+    // ----------------------------------
+    // QUIT GAME
+    // ----------------------------------
 
     public void QuitGame()
     {

@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98eb91f5a57fed84f95f378068a0e99c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpDropper
-  dropChance: 0.05
+  dropChance: 0.5
   pickupPrefab: {fileID: 1622015205513043417, guid: 55da63b8fe7f2cc47a70b1de841768f7, type: 3}
   possiblePowerUps:
   - {fileID: 11400000, guid: 0d2402daa4548a94db460de3e29a5bec, type: 2}

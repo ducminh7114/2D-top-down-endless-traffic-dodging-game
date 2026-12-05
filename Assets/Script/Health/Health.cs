@@ -33,8 +33,6 @@ public class Health : MonoBehaviour
             Die();
         }
     }
-
-
     public void Heal(int value)
     {
         if (healthPoint >= defaultHealthPoint)

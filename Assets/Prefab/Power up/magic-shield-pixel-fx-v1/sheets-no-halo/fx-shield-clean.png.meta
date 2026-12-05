@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: 4d21e48de692c1f43b97c731e6bb68a9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3372651071514830840
+    second: fx-shield-clean_0
+  - first:
+      213: 3239558278960352272
+    second: fx-shield-clean_1
+  - first:
+      213: 1807181327963204906
+    second: fx-shield-clean_2
+  - first:
+      213: -6820618423034647404
+    second: fx-shield-clean_3
+  - first:
+      213: -6847821132767641788
+    second: fx-shield-clean_4
+  - first:
+      213: -2229843480153989218
+    second: fx-shield-clean_5
+  - first:
+      213: -4298449545790246237
+    second: fx-shield-clean_6
+  - first:
+      213: 4601191932723318246
+    second: fx-shield-clean_7
+  - first:
+      213: 8635297428056889254
+    second: fx-shield-clean_8
+  - first:
+      213: 1441954236344508101
+    second: fx-shield-clean_9
+  - first:
+      213: 6734159056696041029
+    second: fx-shield-clean_10
+  - first:
+      213: 2179374976154810163
+    second: fx-shield-clean_11
+  - first:
+      213: -8514945928337307559
+    second: fx-shield-clean_12
+  - first:
+      213: -1867290978169472258
+    second: fx-shield-clean_13
+  - first:
+      213: 8608549615613076987
+    second: fx-shield-clean_14
+  - first:
+      213: 3891215494339735293
+    second: fx-shield-clean_15
+  - first:
+      213: -1482891343111401234
+    second: fx-shield-clean_16
+  - first:
+      213: -6362995506768595060
+    second: fx-shield-clean_17
+  - first:
+      213: 653008637896942
+    second: fx-shield-clean_18
+  - first:
+      213: 8759439445062587263
+    second: fx-shield-clean_19
+  - first:
+      213: 4320625083034688651
+    second: fx-shield-clean_20
+  - first:
+      213: 4571215293992521029
+    second: fx-shield-clean_21
+  - first:
+      213: 2690828759604371260
+    second: fx-shield-clean_22
+  - first:
+      213: -1263463258659855086
+    second: fx-shield-clean_23
+  - first:
+      213: -8507990855695618880
+    second: fx-shield-clean_24
+  - first:
+      213: -9050004214119412745
+    second: fx-shield-clean_25
+  - first:
+      213: -3649070485257902320
+    second: fx-shield-clean_26
+  - first:
+      213: -7612901343358736542
+    second: fx-shield-clean_27
+  - first:
+      213: 4713734248863881562
+    second: fx-shield-clean_28
+  - first:
+      213: -1170507296351992426
+    second: fx-shield-clean_29
+  - first:
+      213: -675348729595917877
+    second: fx-shield-clean_30
+  - first:
+      213: -8760218237310128700
+    second: fx-shield-clean_31
+  - first:
+      213: -2570362224920150013
+    second: fx-shield-clean_32
+  - first:
+      213: -7167700165344724661
+    second: fx-shield-clean_33
+  - first:
+      213: -7999069006860967919
+    second: fx-shield-clean_34
+  - first:
+      213: 6860136336299343392
+    second: fx-shield-clean_35
+  - first:
+      213: -3336912065790796207
+    second: fx-shield-clean_36
+  - first:
+      213: -944453600182501805
+    second: fx-shield-clean_37
+  - first:
+      213: 1534272108787364467
+    second: fx-shield-clean_38
+  - first:
+      213: -8893594906902146644
+    second: fx-shield-clean_39
+  - first:
+      213: 1354225917998309939
+    second: fx-shield-clean_40
+  - first:
+      213: -3389644967883148641
+    second: fx-shield-clean_41
+  - first:
+      213: -1513887283617099502
+    second: fx-shield-clean_42
+  - first:
+      213: 1679623412931871025
+    second: fx-shield-clean_43
+  - first:
+      213: 8000094384214576972
+    second: fx-shield-clean_44
+  - first:
+      213: 4597017218799747912
+    second: fx-shield-clean_45
+  - first:
+      213: 229326669437371135
+    second: fx-shield-clean_46
+  - first:
+      213: -962152486104550755
+    second: fx-shield-clean_47
+  - first:
+      213: 728783322272275588
+    second: fx-shield-clean_48
+  - first:
+      213: -3164525841102583270
+    second: fx-shield-clean_49
+  - first:
+      213: 12807655905822868
+    second: fx-shield-clean_50
+  - first:
+      213: 3820471476311216828
+    second: fx-shield-clean_51
+  - first:
+      213: -5486294395184855323
+    second: fx-shield-clean_52
+  - first:
+      213: 9111176497331845541
+    second: fx-shield-clean_53
+  - first:
+      213: 1581917350597841883
+    second: fx-shield-clean_54
+  - first:
+      213: 1618732307741002053
+    second: fx-shield-clean_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx-shield-clean_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 347
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808940338bfe131d0800000000000000
+      internalID: -3372651071514830840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 332
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c8b9e371935fc20800000000000000
+      internalID: 3239558278960352272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 325
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d27f9c7d5641910800000000000000
+      internalID: 1807181327963204906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_3
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 326
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ce8827eab4851a0800000000000000
+      internalID: -6820618423034647404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 327
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44fb8f706f6a7f0a0800000000000000
+      internalID: -6847821132767641788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_5
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 328
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f53b44b210e01e0800000000000000
+      internalID: -2229843480153989218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_6
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 328
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2bb3a89e6d854c0800000000000000
+      internalID: -4298449545790246237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_7
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 328
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edcd554fa7badf30800000000000000
+      internalID: 4601191932723318246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_8
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 264
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7dc21524db6d770800000000000000
+      internalID: 8635297428056889254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_9
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 264
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce1fa7fcb9d20410800000000000000
+      internalID: 1441954236344508101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_10
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 264
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ed853abf9847d50800000000000000
+      internalID: 6734159056696041029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_11
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 264
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33735167ef1be3e10800000000000000
+      internalID: 2179374976154810163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_12
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 264
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958cbc3dac5d4d980800000000000000
+      internalID: -8514945928337307559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_13
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 264
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efabae9afbc0616e0800000000000000
+      internalID: -1867290978169472258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_14
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 264
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf561fde346b77770800000000000000
+      internalID: 8608549615613076987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_15
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 264
+        width: 48
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfead9420ef500630800000000000000
+      internalID: 3891215494339735293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_16
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 200
+        width: 48
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0d75d1e26bb6be0800000000000000
+      internalID: -1482891343111401234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_17
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 200
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c87b6a79c4912b7a0800000000000000
+      internalID: -6362995506768595060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_18
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 200
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8a5eb68e1520000800000000000000
+      internalID: 653008637896942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_19
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 200
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73108a04c7cf8970800000000000000
+      internalID: 8759439445062587263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_20
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 200
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8cdce11f91f5fb30800000000000000
+      internalID: 4320625083034688651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_21
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 200
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54dc14e2718307f30800000000000000
+      internalID: 4571215293992521029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_22
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 75
+        width: 105
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f9f9f008eb75520800000000000000
+      internalID: 2690828759604371260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_23
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 200
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21562d04cd6477ee0800000000000000
+      internalID: -1263463258659855086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_24
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 136
+        width: 47
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccadfdd46b8de980800000000000000
+      internalID: -8507990855695618880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_25
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 153
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fbcf91cd1de76280800000000000000
+      internalID: -9050004214119412745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_26
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 173
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01727dd2ab5eb5dc0800000000000000
+      internalID: -3649070485257902320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_27
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 153
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2672207209a895690800000000000000
+      internalID: -7612901343358736542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_28
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 175
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59df1d235c8a6140800000000000000
+      internalID: 4713734248863881562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_29
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 179
+        width: 24
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695cfe9c0d581cfe0800000000000000
+      internalID: -1170507296351992426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_30
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 151
+        width: 70
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc98ce898eda0a6f0800000000000000
+      internalID: -675348729595917877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_31
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 68
+        width: 69
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cd2b324de37d6680800000000000000
+      internalID: -8760218237310128700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_32
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 137
+        width: 20
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3004d8fbc2d345cd0800000000000000
+      internalID: -2570362224920150013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_33
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 136
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b497e1cfca6378c90800000000000000
+      internalID: -7167700165344724661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_34
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 135
+        width: 20
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11027308e199df090800000000000000
+      internalID: -7999069006860967919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_35
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 153
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e3fdbb6a9143f50800000000000000
+      internalID: 6860136336299343392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_36
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 134
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15e13d7e728e0b1d0800000000000000
+      internalID: -3336912065790796207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_37
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 140
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e784e5470a4e2f0800000000000000
+      internalID: -944453600182501805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_38
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 94
+        width: 32
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3727f01aa54da4510800000000000000
+      internalID: 1534272108787364467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_39
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 133
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1dfdd6d8a939480800000000000000
+      internalID: -8893594906902146644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 22
+        width: 54
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 332aae32c4d2bc210800000000000000
+      internalID: 1354225917998309939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_41
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 70
+        width: 51
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9272ae5cdf85f0d0800000000000000
+      internalID: -3389644967883148641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_42
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 90
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211950659879dfae0800000000000000
+      internalID: -1513887283617099502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_43
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 111
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 131cb3458983f4710800000000000000
+      internalID: 1679623412931871025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_44
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 92
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f05b4c47b060f60800000000000000
+      internalID: 8000094384214576972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_45
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 68
+        width: 55
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843c9e0fdc2ebcf30800000000000000
+      internalID: 4597017218799747912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_46
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 94
+        width: 18
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff2865d046bbe2300800000000000000
+      internalID: 229326669437371135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_47
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 74
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92bafd596fb5a2f0800000000000000
+      internalID: -962152486104550755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_48
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 69
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c944202982d1a00800000000000000
+      internalID: 728783322272275588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_49
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 79
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a498e83885514d0800000000000000
+      internalID: -3164525841102583270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_50
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 81
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4980ca4ce708d2000800000000000000
+      internalID: 12807655905822868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_51
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 71
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2da04e09a050530800000000000000
+      internalID: 3820471476311216828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_52
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 69
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e64ac1b054ccd3b0800000000000000
+      internalID: -5486294395184855323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_53
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 69
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a93a5150c6617e70800000000000000
+      internalID: 9111176497331845541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_54
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 80
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd35962f27914f510800000000000000
+      internalID: 1581917350597841883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx-shield-clean_55
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 70
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549c95d1574e67610800000000000000
+      internalID: 1618732307741002053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx-shield-clean_0: -3372651071514830840
+      fx-shield-clean_1: 3239558278960352272
+      fx-shield-clean_10: 6734159056696041029
+      fx-shield-clean_11: 2179374976154810163
+      fx-shield-clean_12: -8514945928337307559
+      fx-shield-clean_13: -1867290978169472258
+      fx-shield-clean_14: 8608549615613076987
+      fx-shield-clean_15: 3891215494339735293
+      fx-shield-clean_16: -1482891343111401234
+      fx-shield-clean_17: -6362995506768595060
+      fx-shield-clean_18: 653008637896942
+      fx-shield-clean_19: 8759439445062587263
+      fx-shield-clean_2: 1807181327963204906
+      fx-shield-clean_20: 4320625083034688651
+      fx-shield-clean_21: 4571215293992521029
+      fx-shield-clean_22: 2690828759604371260
+      fx-shield-clean_23: -1263463258659855086
+      fx-shield-clean_24: -8507990855695618880
+      fx-shield-clean_25: -9050004214119412745
+      fx-shield-clean_26: -3649070485257902320
+      fx-shield-clean_27: -7612901343358736542
+      fx-shield-clean_28: 4713734248863881562
+      fx-shield-clean_29: -1170507296351992426
+      fx-shield-clean_3: -6820618423034647404
+      fx-shield-clean_30: -675348729595917877
+      fx-shield-clean_31: -8760218237310128700
+      fx-shield-clean_32: -2570362224920150013
+      fx-shield-clean_33: -7167700165344724661
+      fx-shield-clean_34: -7999069006860967919
+      fx-shield-clean_35: 6860136336299343392
+      fx-shield-clean_36: -3336912065790796207
+      fx-shield-clean_37: -944453600182501805
+      fx-shield-clean_38: 1534272108787364467
+      fx-shield-clean_39: -8893594906902146644
+      fx-shield-clean_4: -6847821132767641788
+      fx-shield-clean_40: 1354225917998309939
+      fx-shield-clean_41: -3389644967883148641
+      fx-shield-clean_42: -1513887283617099502
+      fx-shield-clean_43: 1679623412931871025
+      fx-shield-clean_44: 8000094384214576972
+      fx-shield-clean_45: 4597017218799747912
+      fx-shield-clean_46: 229326669437371135
+      fx-shield-clean_47: -962152486104550755
+      fx-shield-clean_48: 728783322272275588
+      fx-shield-clean_49: -3164525841102583270
+      fx-shield-clean_5: -2229843480153989218
+      fx-shield-clean_50: 12807655905822868
+      fx-shield-clean_51: 3820471476311216828
+      fx-shield-clean_52: -5486294395184855323
+      fx-shield-clean_53: 9111176497331845541
+      fx-shield-clean_54: 1581917350597841883
+      fx-shield-clean_55: 1618732307741002053
+      fx-shield-clean_6: -4298449545790246237
+      fx-shield-clean_7: 4601191932723318246
+      fx-shield-clean_8: 8635297428056889254
+      fx-shield-clean_9: 1441954236344508101
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

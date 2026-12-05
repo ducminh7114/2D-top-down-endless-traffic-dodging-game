@@ -227,11 +227,12 @@ public class PowerUpManager : MonoBehaviour
 
         if (definition.activationEffectPrefab != null)
         {
-            Instantiate(
+            GameObject effect = Instantiate(
                 definition.activationEffectPrefab,
                 activationPosition,
                 Quaternion.identity
             );
+            Destroy(effect, 0.5f);
         }
 
         UpdateInventoryUI();
