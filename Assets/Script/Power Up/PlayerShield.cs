@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections;
 
@@ -29,9 +30,7 @@ public class PlayerShield : MonoBehaviour
         consumeOnHit = oneHitOnly;
 
         if (shieldCoroutine != null)
-        {
             StopCoroutine(shieldCoroutine);
-        }
 
         isActive = true;
 
@@ -41,15 +40,42 @@ public class PlayerShield : MonoBehaviour
         shieldCoroutine = StartCoroutine(ShieldDuration(duration));
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!isActive)
+            return;
+
+        if (!other.CompareTag("Enemy"))
+            return;
+
+        // Destroy enemy through its Health system.
+        EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();
+
+        if (enemy != null)
+        {
+            enemy.killEnemy();
+            Debug.Log("Shield destroyed enemy: " + enemy.gameObject.name);
+        }
+        else
+        {
+            Debug.LogWarning("Enemy tag found, but EnemyHealth is missing!");
+            return;
+        }
+
+        // Consume shield if configured as one-hit-only.
+        if (consumeOnHit)
+        {
+            Deactivate();
+        }
+    }
+
     public bool TryBlockHit()
     {
         if (!isActive)
             return false;
 
         if (consumeOnHit)
-        {
             Deactivate();
-        }
 
         return true;
     }

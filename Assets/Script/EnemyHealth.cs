@@ -1,16 +1,25 @@
+
 using UnityEngine;
-using UnityEditor.PackageManager;
 
 public class EnemyHealth : Health
 {
-
-    private void Awake()
-    {
-        
-    }
+    [Header("Golden Enemy Explosion")]
+    public GameObject goldenExplosionPrefab;
 
     protected override void Die()
     {
+        // Check whether this enemy is golden.
+        TrafficVehicle vehicle = GetComponent<TrafficVehicle>();
+
+        if (vehicle != null && vehicle.isGolden)
+        {
+            // Replace normal explosion with golden explosion.
+            if (goldenExplosionPrefab != null)
+            {
+                explosionPrefab = goldenExplosionPrefab;
+            }
+        }
+
         base.Die();
     }
 
@@ -19,3 +28,4 @@ public class EnemyHealth : Health
         Die();
     }
 }
+

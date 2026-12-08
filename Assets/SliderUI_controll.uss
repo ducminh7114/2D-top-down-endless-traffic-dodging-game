@@ -1,0 +1,59 @@
+.unity-base-slider__fill {
+}
+
+.unity-base-slider__dragger-border {
+    -unity-background-scale-mode: stretch-to-fill;
+    background-image: none;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.unity-base-slider__dragger {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=3879113135053142354&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_17");
+    width: 70px;
+    height: 100px;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    -unity-background-scale-mode: stretch-to-fill;
+    background-color: rgba(26, 26, 26, 0);
+    background-size: 100% 100%;
+    background-repeat: no-repeat no-repeat;
+    top: 0;
+}
+
+.unity-base-slider__drag-container {
+    background-image: none;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    aspect-ratio: auto;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.unity-base-slider__tracker {
+    background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_89");
+    height: 70px;
+    visibility: visible;
+    overflow: visible;
+    display: flex;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    justify-content: center;
+    align-content: center;
+}
+
+.unity-base-slider {
+    -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
+    font-size: 30px;
+}
+
+.slider_controll {
+}

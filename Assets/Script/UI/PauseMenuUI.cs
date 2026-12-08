@@ -36,8 +36,9 @@ public class PauseMenuUI : MonoBehaviour
     private bool isPaused;
     private bool isResuming;
 
-    private Dictionary<UIDocument, bool> documentStates =
-        new Dictionary<UIDocument, bool>();
+    // Store the previous display state instead of disabling UIDocuments.
+    private Dictionary<UIDocument, DisplayStyle> documentStates =
+        new Dictionary<UIDocument, DisplayStyle>();
 
     private void Awake()
     {
@@ -161,12 +162,20 @@ public class PauseMenuUI : MonoBehaviour
 
             if (!documentStates.ContainsKey(document))
             {
+                VisualElement documentRoot =
+                    document.rootVisualElement;
+
+                if (documentRoot == null)
+                    continue;
+
+                // Save its previous visibility.
                 documentStates.Add(
                     document,
-                    document.enabled
+                    documentRoot.style.display.value
                 );
 
-                document.enabled = false;
+                // Hide visually without disabling the UIDocument.
+                documentRoot.style.display = DisplayStyle.None;
             }
         }
     }
@@ -175,8 +184,16 @@ public class PauseMenuUI : MonoBehaviour
     {
         foreach (var pair in documentStates)
         {
-            if (pair.Key != null)
-                pair.Key.enabled = pair.Value;
+            if (pair.Key == null)
+                continue;
+
+            VisualElement documentRoot =
+                pair.Key.rootVisualElement;
+
+            if (documentRoot != null)
+            {
+                documentRoot.style.display = pair.Value;
+            }
         }
 
         documentStates.Clear();
@@ -220,21 +237,17 @@ public class PauseMenuUI : MonoBehaviour
             }
 
             yield return new WaitForSecondsRealtime(1f);
+
             remainingTime -= 1f;
         }
 
         if (countdownLabel != null)
             countdownLabel.style.display = DisplayStyle.None;
 
-        // Restore the HUD and other documents.
+        // Restore HUD without rebuilding its visual tree.
         RestoreOtherDocuments();
 
-        // Allow UI Toolkit to rebuild its visual trees.
         yield return null;
-
-        // Reacquire HUD references and refresh their values.
-        if (GameManager.Instance != null)
-            GameManager.Instance.RefreshUIReferences();
 
         Time.timeScale = 1f;
 
@@ -300,9 +313,9 @@ public class PauseMenuUI : MonoBehaviour
         if (resumeCoroutine != null)
             StopCoroutine(resumeCoroutine);
 
-        // Avoid leaving the game paused if this object is destroyed.
+        RestoreOtherDocuments();
+
         if (isPaused || isResuming)
             Time.timeScale = 1f;
     }
 }
-

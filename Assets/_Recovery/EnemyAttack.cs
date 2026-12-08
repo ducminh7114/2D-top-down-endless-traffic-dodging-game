@@ -40,17 +40,16 @@ public class EnemyAttack : MonoBehaviour
             return;
         }
 
-        // Shield blocks the damage before Health takes damage.
         PlayerShield shield =
             playerHealth.GetComponent<PlayerShield>();
 
         if (shield != null && shield.TryBlockHit())
         {
             Debug.Log("Shield blocked the damage!");
+            health.TakeDamage(enemyDamage);
             return;
         }
 
-        // Normal vehicle collision.
         playerHealth.TakeDamage(damage);
 
         if (health != null)
