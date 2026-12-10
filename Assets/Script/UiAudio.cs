@@ -1,9 +1,9 @@
 
 using UnityEngine;
 
-public class UIAudioManager : MonoBehaviour
+public class UiAudio : MonoBehaviour
 {
-    public static UIAudioManager Instance;
+    public static UiAudio Instance;
 
     [Header("UI Sounds")]
     public AudioClip hoverSound;
@@ -16,7 +16,7 @@ public class UIAudioManager : MonoBehaviour
     [Range(0f, 1f)]
     public float pressVolume = 0.7f;
 
-    private AudioSource audioSource;
+    public AudioSource audioSource;
 
     private void Awake()
     {

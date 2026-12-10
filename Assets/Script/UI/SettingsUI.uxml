@@ -12,7 +12,7 @@
             <ui:Slider label="Master &#10;Volume:" value="42" high-value="100" name="MasterVolumeSlider" style="-unity-text-outline-color: rgb(255, 255, 255); color: rgb(255, 255, 255); width: 90%; height: 8%; align-items: center; align-self: center;"/>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="ButtonVisualElement" style="flex-grow: 1; flex-direction: column; align-items: center; justify-content: flex-start; align-self: stretch; position: absolute; height: 273px; width: 715px; top: 70%;">
+    <ui:VisualElement name="ButtonVisualElement" style="flex-grow: 1; flex-direction: column; align-items: center; justify-content: flex-start; align-self: stretch; position: absolute; height: 273px; width: 100%; top: 70%;">
         <ui:Button text="SAVE" name="SaveButton" class="gameButton" style="width: 30%; height: 40%; font-size: 40px; background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
         <ui:Button text="BACK" name="BackButton" class="gameButton" style="width: 30%; height: 40%; font-size: 40px; background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
     </ui:VisualElement>

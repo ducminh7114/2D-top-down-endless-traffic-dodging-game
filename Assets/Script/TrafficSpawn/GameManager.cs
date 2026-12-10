@@ -73,6 +73,10 @@ public class GameManager : MonoBehaviour
     private Dictionary<UIDocument, bool> documentStates =
     new Dictionary<UIDocument, bool>();
 
+    [Header("Audio")]
+    public AudioSource BGAudio;
+    public AudioClip BGAudioClip;
+
     private float scoreTimer;
 
     public int currentScore { get; private set; }
@@ -98,6 +102,10 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         LoadPlayerData();
+
+        BGAudio = GetComponent<AudioSource>();
+        BGAudio.clip = BGAudioClip;
+        BGAudio.Play();
     }
 
     private void OnEnable()
@@ -348,6 +356,8 @@ public class GameManager : MonoBehaviour
             highScore = currentScore;
             SavePlayerData();
         }
+
+        BGAudio.Stop();
 
         HideOtherDocuments();
 

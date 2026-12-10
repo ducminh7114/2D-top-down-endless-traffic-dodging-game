@@ -6,56 +6,56 @@
         <ui:VisualElement name="LabelAndCoin" style="flex-grow: 1; width: 100%; position: absolute; flex-direction: column; align-items: center; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); -unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); top: -128px; height: 10%; justify-content: center; left: -1px;">
             <ui:Label text="SKIN SHOP" style="font-size: 40px; color: rgb(192, 192, 192); -unity-font-style: bold; height: 40%; -unity-text-align: middle-center; width: 100%;"/>
             <ui:VisualElement style="flex-grow: 1; width: 100%; height: 40%; top: -18%; -unity-font-style: bold; flex-direction: row; align-self: center; align-items: center;">
-                <ui:Label text="TOTAL COIN:" style="font-size: 30px; color: rgb(192, 192, 192); -unity-font-style: bold; height: 100%; -unity-text-align: middle-right; width: 50%;"/>
-                <ui:Label text="" name="CoinText" style="font-size: 30px; -unity-font-style: bold; height: 40%; -unity-text-align: middle-center; width: 50%; color: rgb(211, 211, 211);"/>
+                <ui:Label text="TOTAL COIN:" style="font-size: 30px; color: rgb(192, 192, 192); -unity-font-style: bold; height: 100%; -unity-text-align: middle-right; width: 55%;"/>
+                <ui:Label text="" name="CoinText" style="font-size: 30px; -unity-font-style: bold; height: 100%; -unity-text-align: middle-left; width: 40%; color: rgb(211, 211, 211);"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="CarUIColumn1" style="flex-grow: 1; width: 50%; height: 90%; justify-content: flex-start; align-items: center; align-self: flex-start;">
             <ui:VisualElement name="Car1" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute;">
-                <ui:Label text="DEFAULT" class="textbox" style="width: 80%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
-                <ui:Image style="width: 80%; height: 97%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center;">
-                    <ui:Image style="top: auto; width: 23%; height: 40%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=-8127664819160566852&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_28&quot;);"/>
+                <ui:Label text="DEFAULT" class="textbox" style="width: 90%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
+                <ui:Image style="width: 80%; height: 97%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center; align-self: center;">
+                    <ui:Image style="top: auto; width: 25%; height: 42%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=-8127664819160566852&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_28&quot;);"/>
                 </ui:Image>
-                <ui:Button text="BUY" name="Car1Button" class="gameButton" style="width: 60%; height: 20%; font-size: 40px;"/>
+                <ui:Button text="BUY" name="Car1Button" class="gameButton" style="width: 90%; height: 20%; font-size: 35px; -unity-font-style: bold;"/>
             </ui:VisualElement>
             <ui:VisualElement name="Car3" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute; top: 27%;">
-                <ui:Label text="DEFAULT" class="textbox" style="width: 80%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
+                <ui:Label text="WHITE" class="textbox" style="width: 90%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
                 <ui:Image style="width: 80%; height: 97%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center;">
-                    <ui:Image style="top: auto; width: 23%; height: 40%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=2787458895233110915&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_24&quot;);"/>
+                    <ui:Image style="top: auto; width: 25%; height: 42%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=2787458895233110915&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_24&quot;);"/>
                 </ui:Image>
-                <ui:Button text="BUY" name="Car3Button" class="gameButton" style="width: 60%; height: 20%; font-size: 40px;"/>
+                <ui:Button text="BUY" name="Car3Button" class="gameButton" style="width: 90%; height: 20%; font-size: 35px; -unity-font-style: bold;"/>
             </ui:VisualElement>
             <ui:VisualElement name="Car5" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute; top: 55%;">
-                <ui:Label text="DEFAULT" class="textbox" style="width: 80%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
-                <ui:Image style="width: 80%; height: 97%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center;">
-                    <ui:Image style="top: auto; width: 23%; height: 40%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=-947976824803589051&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_25&quot;);"/>
+                <ui:Label text="SILVER" class="textbox" style="width: 90%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
+                <ui:Image style="width: 80%; height: 97%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: space-around; align-self: center;">
+                    <ui:Image style="top: auto; width: 25%; height: 42%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=-947976824803589051&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_25&quot;);"/>
                 </ui:Image>
-                <ui:Button text="BUY" name="Car5Button" class="gameButton" style="width: 60%; height: 20%; font-size: 40px;"/>
+                <ui:Button text="BUY" name="Car5Button" class="gameButton" style="width: 90%; height: 20%; font-size: 35px; -unity-font-style: bold;"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="CarUIColumn1" style="flex-grow: 1; width: 50%; height: 90%; justify-content: flex-start; align-items: center; align-self: stretch;">
-            <ui:VisualElement name="Car2" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute;">
-                <ui:Label text="DEFAULT" class="textbox" style="width: 80%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
-                <ui:Image style="width: 80%; height: 60%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center;">
-                    <ui:Image style="top: auto; width: 23%; height: 40%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=-6345428105476626154&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_27&quot;);"/>
+            <ui:VisualElement name="Car2" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute; align-self: center;">
+                <ui:Label text="RED" class="textbox" style="width: 90%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
+                <ui:Image style="width: 80%; height: 60%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center; align-self: center;">
+                    <ui:Image style="top: auto; width: 25%; height: 42%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=-6345428105476626154&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_27&quot;);"/>
                 </ui:Image>
-                <ui:Button text="BUY" name="Car2Button" class="gameButton" style="width: 60%; height: 20%; font-size: 40px;"/>
+                <ui:Button text="BUY" name="Car2Button" class="gameButton" style="width: 90%; height: 20%; font-size: 35px; -unity-font-style: bold;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="Car4" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute; justify-content: flex-start; top: 55%;">
-                <ui:Label text="DEFAULT" class="textbox" style="width: 80%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
-                <ui:Image style="width: 80%; height: 60%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center;">
-                    <ui:Image style="top: auto; width: 23%; height: 40%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=1627340682546684527&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_19&quot;);"/>
+            <ui:VisualElement name="Car4" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute; justify-content: flex-start; top: 55%; align-self: center;">
+                <ui:Label text="DARK" class="textbox" style="width: 90%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
+                <ui:Image style="width: 80%; height: 60%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center; align-self: center;">
+                    <ui:Image style="top: auto; width: 25%; height: 42%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=1627340682546684527&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_19&quot;);"/>
                 </ui:Image>
-                <ui:Button text="BUY" name="Car6Button" class="gameButton" style="width: 60%; height: 20%; font-size: 40px;"/>
+                <ui:Button text="BUY" name="Car6Button" class="gameButton" style="width: 90%; height: 20%; font-size: 35px; -unity-font-style: bold;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="Car6" style="flex-grow: 1; width: 85%; height: 25%; align-items: center; position: absolute; top: 27%;">
-                <ui:Label text="DEFAULT" class="textbox" style="width: 80%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
-                <ui:Image style="width: 80%; height: 60%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center;">
-                    <ui:Image style="top: auto; width: 23%; height: 40%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=2348362748469623844&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_22&quot;);"/>
+            <ui:VisualElement name="Car6" style="flex-grow: 1; width: 85%; height: 288px; align-items: center; position: absolute; top: 311px; align-self: center;">
+                <ui:Label text="GOLDEN" class="textbox" style="width: 90%; height: 20%; -unity-text-align: middle-center; white-space: pre-wrap; text-overflow: ellipsis; font-size: 40px;"/>
+                <ui:Image style="width: 80%; height: 60%; background-image: url(&quot;project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&amp;guid=32dac0c30d44a764ebf61408472230c1&amp;type=3#FreeHorrorUi_89&quot;); align-items: center; justify-content: center; align-self: center;">
+                    <ui:Image style="top: auto; width: 25%; height: 42%; background-image: url(&quot;project://database/Assets/Prefab/bk_cars1.a.png?fileID=2348362748469623844&amp;guid=96770a2686ed3b04b9b62bf747a2a1a3&amp;type=3#bk_cars1.a_22&quot;);"/>
                 </ui:Image>
-                <ui:Button text="BUY" name="Car4Button" class="gameButton" style="width: 60%; height: 20%; font-size: 40px;"/>
+                <ui:Button text="BUY" name="Car4Button" class="gameButton" style="width: 90%; height: 20%; font-size: 35px; -unity-font-style: bold;"/>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Button text="BACK" name="BackButton" class="gameButton" style="width: 60%; height: 8%; font-size: 40px; position: absolute; top: 75%; align-self: center; align-items: center; left: 18%;"/>
+        <ui:Button text="BACK" name="BackButton" class="gameButton" style="width: 60%; height: 8%; font-size: 40px; position: absolute; top: 75%; align-self: center; align-items: center; left: 18%; -unity-font-style: bold;"/>
     </ui:VisualElement>
 </ui:UXML>
