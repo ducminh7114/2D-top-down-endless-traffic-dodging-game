@@ -178,6 +178,24 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+
+    public bool TrySpendCoins(int amount)
+    {
+        if (amount <= 0)
+            return false;
+
+        if (totalCoins < amount)
+            return false;
+
+        totalCoins -= amount;
+
+        SavePlayerData();
+        UpdateUI();
+
+        return true;
+    }
+
+
     private void Update()
     {
         if (currentState != GameState.Playing)
@@ -406,14 +424,22 @@ public class GameManager : MonoBehaviour
             Debug.LogWarning("GameManager: PauseMenuUI is not assigned!");
         }
     }
+
     public void DeleteAllData()
     {
+        // Delete existing game data
         PlayerPrefs.DeleteKey(HIGH_SCORE_KEY);
         PlayerPrefs.DeleteKey(COINS_KEY);
 
         highScore = 0;
         totalCoins = 0;
         currentScore = 0;
+
+        // Reset all purchased skins and equip first car
+        if (SkinManager.Instance != null)
+        {
+            SkinManager.Instance.ResetSkinData();
+        }
 
         PlayerPrefs.Save();
 
@@ -427,6 +453,7 @@ public class GameManager : MonoBehaviour
 
         Debug.LogWarning("ALL DATA HAS BEEN DELETED");
     }
+
 
     public void SetBackgroundSlow(float multiplier)
     {

@@ -256,6 +256,86 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &582442505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 582442507}
+  - component: {fileID: 582442506}
+  - component: {fileID: 582442508}
+  m_Layer: 0
+  m_Name: SkinShopUi
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &582442506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582442505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 342264b450a064c428f070671cfa163a, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 6f12380aa2e1091468fbf465a8897d09, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &582442507
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582442505}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &582442508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582442505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 610795f148469ae45a0fe33ee6b37862, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkinShopUI
+  mainMenuDocument: {fileID: 1394192388}
+  shopDocument: {fileID: 582442506}
+  shopButtonName: ShopButton
+  backButtonName: BackButton
+  coinTextName: CoinText
+  carBuyButtonNames:
+  - Car1Button
+  - Car2Button
+  - Car3Button
+  - Car4Button
+  - Car5Button
+  - Car6Button
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,6 +634,134 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f36acebf8a957048bf0a64bd160a606, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HighScoreDisplay
+--- !u!1 &1753783787
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1753783789}
+  - component: {fileID: 1753783790}
+  m_Layer: 0
+  m_Name: SkinShopManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1753783789
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1753783787}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1753783790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1753783787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc781a87efb0b514a975321b8702b5d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkinManager
+  carSkins:
+  - carName: blue
+    carSprite: {fileID: -8127664819160566852, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
+    price: 5
+  - carName: red
+    carSprite: {fileID: -6345428105476626154, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
+    price: 5
+  - carName: white
+    carSprite: {fileID: 2787458895233110915, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
+    price: 5
+  - carName: yellow
+    carSprite: {fileID: 2348362748469623844, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
+    price: 5
+  - carName: white convette
+    carSprite: {fileID: -947976824803589051, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
+    price: 5
+  - carName: truck
+    carSprite: {fileID: 1627340682546684527, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
+    price: 5
+  playerTag: Player
+  defaultCarIndex: 0
+--- !u!1 &1959611653
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1959611655}
+  - component: {fileID: 1959611654}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1959611654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959611653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4489478a05de2b046af24983cac190b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  currentState: 1
+  mainMenuSceneName: MainMenu
+  scorePerSecond: 10
+  baseTrafficSpeed: 1.5
+  maximumTrafficSpeed: 3.5
+  baseSpawnInterval: 3
+  minimumSpawnInterval: 1
+  baseUniqueCarChance: 0.05
+  maximumUniqueCarChance: 0.3
+  scoreForMaximumDifficulty: 1000
+  trafficSpawner: {fileID: 0}
+  scrollingBG: {fileID: 0}
+  dayNightManager: {fileID: 0}
+  uiDocument: {fileID: 0}
+  gameOverUI: {fileID: 0}
+  pauseMenuUI: {fileID: 0}
+  documentsToHide:
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!4 &1959611655
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959611653}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2094610575
 GameObject:
   m_ObjectHideFlags: 0
@@ -689,6 +897,9 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 619394802}
   - {fileID: 1394192389}
+  - {fileID: 582442507}
   - {fileID: 1083995213}
   - {fileID: 1101752443}
   - {fileID: 2094610579}
+  - {fileID: 1753783789}
+  - {fileID: 1959611655}

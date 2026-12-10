@@ -12,14 +12,14 @@
 
 .unity-base-slider__dragger {
     background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=3879113135053142354&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_17");
-    width: 70px;
-    height: 100px;
+    width: 15%;
+    height: 150%;
     -unity-background-image-tint-color: rgb(255, 255, 255);
     -unity-background-scale-mode: stretch-to-fill;
     background-color: rgba(26, 26, 26, 0);
     background-size: 100% 100%;
     background-repeat: no-repeat no-repeat;
-    top: 0;
+    top: 20%;
 }
 
 .unity-base-slider__drag-container {
@@ -38,7 +38,7 @@
 
 .unity-base-slider__tracker {
     background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=7778703194151365338&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_89");
-    height: 70px;
+    height: 80%;
     visibility: visible;
     overflow: visible;
     display: flex;
