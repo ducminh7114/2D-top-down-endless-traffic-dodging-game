@@ -4,18 +4,43 @@ using UnityEngine.UIElements;
 
 public class HighScoreDisplay : MonoBehaviour
 {
-     public Label highScoreText;
-    void OnEnable()
+    private Label highScoreText;
+
+    private void OnEnable()
     {
-        var root = GetComponent<UIDocument>().rootVisualElement;
+        var uiDocument = GetComponent<UIDocument>();
+
+        if (uiDocument == null)
+        {
+            Debug.LogError("UIDocument not found!");
+            return;
+        }
+
+        var root = uiDocument.rootVisualElement;
+
         highScoreText = root.Q<Label>("HighScoreText");
+
+        if (highScoreText == null)
+        {
+            Debug.LogError("HighScoreText Label not found in UI!");
+            return;
+        }
+
+        UpdateHighScore();
     }
 
-    private void Start()
+    private void UpdateHighScore()
     {
-        int highScore = PlayerPrefs.GetInt("TrafficHighScore", 0);
+        int highScore = PlayerPrefs.GetInt(
+            "TrafficHighScore",
+            0
+        );
 
-        highScoreText.text = "HIGH SCORE: " + highScore;
+        if (highScoreText != null)
+        {
+            highScoreText.text = "HIGH SCORE: " + highScore;
+        }
     }
 }
+
 

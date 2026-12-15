@@ -116,10 +116,6 @@ public class SettingsUI : MonoBehaviour
         ApplySettings();
     }
 
-    // ----------------------------------
-    // LOAD SETTINGS
-    // ----------------------------------
-
     private void LoadSettings()
     {
         followSpeed = PlayerPrefs.GetFloat(
@@ -142,10 +138,6 @@ public class SettingsUI : MonoBehaviour
             defaultMasterVolume
         );
     }
-
-    // ----------------------------------
-    // SLIDER CONFIGURATION
-    // ----------------------------------
 
     private void ConfigureSliders()
     {
@@ -189,10 +181,6 @@ public class SettingsUI : MonoBehaviour
             volumeSlider.SetValueWithoutNotify(masterVolume);
     }
 
-    // ----------------------------------
-    // OPEN SETTINGS
-    // ----------------------------------
-
     public void OpenSettings()
     {
         pauseMenu = null;
@@ -218,10 +206,6 @@ public class SettingsUI : MonoBehaviour
 
         ApplySettings();
     }
-
-    // ----------------------------------
-    // SAVE SETTINGS
-    // ----------------------------------
 
     public void SaveSettings()
     {
@@ -266,15 +250,12 @@ public class SettingsUI : MonoBehaviour
         Debug.Log("Settings saved successfully!");
     }
 
-    // ----------------------------------
-    // APPLY SETTINGS
-    // ----------------------------------
 
     public void ApplySettings()
     {
         // Apply player movement settings.
         playerMovement player =
-            FindFirstObjectByType<playerMovement>();
+            FindAnyObjectByType<playerMovement>();
 
         if (player != null)
         {
@@ -283,7 +264,7 @@ public class SettingsUI : MonoBehaviour
 
         // Apply day/night settings.
         DayNightManager dayNight =
-            FindFirstObjectByType<DayNightManager>();
+            FindAnyObjectByType<DayNightManager>();
 
         if (dayNight != null)
         {
@@ -295,9 +276,6 @@ public class SettingsUI : MonoBehaviour
         AudioListener.volume = masterVolume;
     }
 
-    // ----------------------------------
-    // BACK
-    // ----------------------------------
 
     public void Back()
     {
@@ -316,10 +294,6 @@ public class SettingsUI : MonoBehaviour
                 DisplayStyle.Flex;
         }
     }
-
-    // ----------------------------------
-    // RESET
-    // ----------------------------------
 
     public void ResetSettings()
     {

@@ -10,7 +10,7 @@
         <ui:Button text="SHOP" name="ShopButton" class="gameButton" style="align-items: center; justify-content: center; align-self: center; align-content: center; top: 18%; height: 10%; width: 40%; white-space: pre-wrap; text-overflow: ellipsis; font-size: 35px; -unity-font-style: bold;"/>
         <ui:Button text="QUIT" name="QuitButton" class="gameButton" style="align-items: center; justify-content: center; align-self: center; align-content: center; top: 21%; height: 10%; width: 40%; white-space: pre-wrap; text-overflow: ellipsis; font-size: 35px; -unity-font-style: bold;"/>
     </ui:VisualElement>
-    <ui:Button text="&#10;" name="SettingsButton" class="Button_Icon" style="width: 15%; height: 10%; aspect-ratio: 1; background-color: rgba(188, 188, 188, 0); white-space: nowrap; left: 81%; align-self: flex-start; align-items: center;">
+    <ui:Button text="&#10;" name="SettingsButton" class="Button_Icon" style="width: 15%; height: 10%; aspect-ratio: 1; background-color: rgba(188, 188, 188, 0); white-space: nowrap; left: 75%; align-self: flex-start; align-items: center; bottom: 2%;">
         <ui:Image style="background-image: url(&quot;project://database/Assets/Prefab/Power%20up/Asset3/Icons_Software.png?fileID=7060717375012368658&amp;guid=afbacefd77280954286ae3a175ca85e7&amp;type=3#Icons_Software_14&quot;); width: 90%; height: 70%;"/>
     </ui:Button>
 </ui:UXML>

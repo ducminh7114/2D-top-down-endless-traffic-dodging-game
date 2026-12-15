@@ -9,17 +9,25 @@ public class DestroyAllTrafficEffect : PowerUpEffect
     public override bool Activate(PowerUpContext context)
     {
         TrafficVehicle[] vehicles =
-            FindObjectsByType<TrafficVehicle>(
-                FindObjectsSortMode.None
+            Object.FindObjectsByType<TrafficVehicle>(
+                FindObjectsInactive.Exclude
             );
+
+        if (vehicles.Length == 0)
+        {
+            Debug.Log("No traffic vehicles found.");
+            return false;
+        }
 
         foreach (TrafficVehicle vehicle in vehicles)
         {
             if (vehicle != null)
-                Destroy(vehicle.gameObject);
+            {
+                Object.Destroy(vehicle.gameObject);
+            }
         }
 
-        Debug.Log("All traffic destroyed!");
+        Debug.Log($"Destroyed {vehicles.Length} traffic vehicles!");
 
         return true;
     }

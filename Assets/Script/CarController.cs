@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class playerMovement : MonoBehaviour
 {
@@ -13,57 +12,106 @@ public class playerMovement : MonoBehaviour
     public float maxDriftAngle = 47f;
     public float driftSpeed = 8f;
 
-    [Header("UI Slider")]
-    public UIDocument uiDocument;
-    public string sliderName = "CarMovementSlider";
-
-    private Slider movementSlider;
+    [Header("Touch Controls")]
+    public bool useTouchControls = true;
 
     private float targetX;
     private float originalZRotation;
     private float targetRotation;
 
+    private bool isMoving;
+    private int activeFingerId = -1;
+
     private void Start()
     {
         originalZRotation = transform.eulerAngles.z;
-
-        if (uiDocument == null)
-        {
-            Debug.LogError("PlayerMovement: UIDocument is not assigned!");
-            return;
-        }
-
-        movementSlider = uiDocument.rootVisualElement.Q<Slider>(sliderName);
-
-        if (movementSlider == null)
-        {
-            Debug.LogError("PlayerMovement: Cannot find slider named " + sliderName);
-            return;
-        }
-
-        movementSlider.lowValue = minX;
-        movementSlider.highValue = maxX;
-
         targetX = transform.position.x;
-        movementSlider.value = targetX;
-
-        movementSlider.RegisterValueChangedCallback(OnSliderChanged);
-    }
-
-    private void OnSliderChanged(ChangeEvent<float> evt)
-    {
-        targetX = evt.newValue;
-
-        float direction = Mathf.Sign(targetX - transform.position.x);
-
-        if (Mathf.Abs(targetX - transform.position.x) > 0.05f)
-        {
-            // Left = negative angle, Right = positive angle
-            targetRotation = -direction * maxDriftAngle;
-        }
     }
 
     private void Update()
+    {
+        HandleInput();
+        MoveCar();
+        RotateCar();
+    }
+
+    // ----------------------------------
+    // TOUCH / MOUSE INPUT
+    // ----------------------------------
+
+    private void HandleInput()
+    {
+        float direction = 0f;
+
+        if (useTouchControls && Input.touchCount > 0)
+        {
+            Touch touch = GetControlTouch();
+
+            if (touch.fingerId != -1)
+            {
+                if (touch.phase == TouchPhase.Began ||
+                    touch.phase == TouchPhase.Moved ||
+                    touch.phase == TouchPhase.Stationary)
+                {
+                    direction = touch.position.x <
+                        Screen.width * 0.5f ? -1f : 1f;
+                }
+                else
+                {
+                    activeFingerId = -1;
+                }
+            }
+        }
+        else if (Input.GetMouseButton(0))
+        {
+            // Mouse support for Unity Editor and BlueStacks.
+            direction = Input.mousePosition.x <
+                Screen.width * 0.5f ? -1f : 1f;
+        }
+
+        isMoving = direction != 0f;
+
+        if (isMoving)
+        {
+            targetX += direction * followSpeed * Time.deltaTime;
+            targetX = Mathf.Clamp(targetX, minX, maxX);
+
+            targetRotation = direction * -maxDriftAngle;
+        }
+        else
+        {
+            targetRotation = 0f;
+        }
+    }
+
+    private Touch GetControlTouch()
+    {
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            Touch touch = Input.GetTouch(i);
+
+            if (activeFingerId == -1)
+            {
+                if (touch.phase == TouchPhase.Began)
+                {
+                    activeFingerId = touch.fingerId;
+                    return touch;
+                }
+            }
+            else if (touch.fingerId == activeFingerId)
+            {
+                return touch;
+            }
+        }
+
+        return new Touch { fingerId = -1 };
+    }
+
+    // ----------------------------------
+    // CAR MOVEMENT
+    // ----------------------------------
+
+    private void MoveCar()
     {
         Vector3 position = transform.position;
 
@@ -74,13 +122,14 @@ public class playerMovement : MonoBehaviour
         );
 
         transform.position = position;
+    }
 
-        // Return to original rotation when the car reaches its target
-        if (Mathf.Abs(targetX - transform.position.x) < 0.05f)
-        {
-            targetRotation = 0f;
-        }
+    // ----------------------------------
+    // CAR DRIFT ROTATION
+    // ----------------------------------
 
+    private void RotateCar()
+    {
         float currentRotation = Mathf.LerpAngle(
             transform.eulerAngles.z,
             originalZRotation + targetRotation,
@@ -93,11 +142,6 @@ public class playerMovement : MonoBehaviour
             currentRotation
         );
     }
-
-    private void OnDestroy()
-    {
-        if (movementSlider != null)
-            movementSlider.UnregisterValueChangedCallback(OnSliderChanged);
-    }
 }
+
 

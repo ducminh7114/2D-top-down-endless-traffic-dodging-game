@@ -15,7 +15,7 @@
     font-size: 50px;
 }
 
-.Button_Icon:Active {
+.Button_Icon:active {
     background-image: url("project://database/Assets/Prefab/Ui/FreeHorrorUi.png?fileID=-4260191638534455345&guid=32dac0c30d44a764ebf61408472230c1&type=3#FreeHorrorUi_14");
     -unity-font-style: bold;
     color: rgb(220, 220, 220);
