@@ -438,8 +438,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8527d7947d1e2604f8b5841ede69ee5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UiAudio
-  hoverSound: {fileID: 0}
-  pressSound: {fileID: 0}
+  hoverSound: {fileID: 8300000, guid: 5478017364d4ef44a98b0490502493ca, type: 3}
+  pressSound: {fileID: 8300000, guid: 9def7d3b384dfd44d9b4d1d33de47cac, type: 3}
   hoverVolume: 0.5
   pressVolume: 0.7
   audioSource: {fileID: 833380382}
@@ -454,6 +454,7 @@ GameObject:
   - component: {fileID: 540106448}
   - component: {fileID: 540106447}
   - component: {fileID: 540106446}
+  - component: {fileID: 540106449}
   m_Layer: 0
   m_Name: GameOverUI
   m_TagString: Untagged
@@ -512,6 +513,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &540106449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540106445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca1267685247fb4da7ad7e282f331a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIDocumentButtonAudio
 --- !u!1 &688022628
 GameObject:
   m_ObjectHideFlags: 0
@@ -1084,8 +1097,10 @@ MonoBehaviour:
   documentsToHide:
   - {fileID: 1026593516}
   - {fileID: 1029063526}
-  BGAudio: {fileID: 0}
-  BGAudioClip: {fileID: 0}
+  BGAudio: {fileID: 2022916833}
+  BGAudioClip: {fileID: 8300000, guid: 23211023f3496f245a155bf28eb43ecf, type: 3}
+  loopBackgroundMusic: 1
+  bgMusicVolume: 0.5
 --- !u!4 &905851402
 Transform:
   m_ObjectHideFlags: 0
@@ -1111,6 +1126,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1026593517}
   - component: {fileID: 1026593516}
+  - component: {fileID: 1026593518}
   m_Layer: 0
   m_Name: PowerUpUI
   m_TagString: Untagged
@@ -1156,6 +1172,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1026593518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026593515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca1267685247fb4da7ad7e282f331a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIDocumentButtonAudio
 --- !u!1 &1029063525
 GameObject:
   m_ObjectHideFlags: 0
@@ -1166,6 +1194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1029063527}
   - component: {fileID: 1029063526}
+  - component: {fileID: 1029063528}
   m_Layer: 5
   m_Name: IngameUIDocument
   m_TagString: Untagged
@@ -1211,6 +1240,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1029063528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029063525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca1267685247fb4da7ad7e282f331a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIDocumentButtonAudio
 --- !u!1 &1046492497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1526,6 +1567,7 @@ GameObject:
   - component: {fileID: 1272958261}
   - component: {fileID: 1272958260}
   - component: {fileID: 1272958262}
+  - component: {fileID: 1272958263}
   m_Layer: 0
   m_Name: PauseUI
   m_TagString: Untagged
@@ -1591,6 +1633,18 @@ MonoBehaviour:
   - {fileID: 1029063526}
   pauseKey: 27
   resumeDelay: 3
+--- !u!114 &1272958263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272958259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca1267685247fb4da7ad7e282f331a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIDocumentButtonAudio
 --- !u!1 &1318479683
 GameObject:
   m_ObjectHideFlags: 0
@@ -1846,6 +1900,7 @@ GameObject:
   - component: {fileID: 1592888494}
   - component: {fileID: 1592888493}
   - component: {fileID: 1592888495}
+  - component: {fileID: 1592888496}
   m_Layer: 0
   m_Name: SettingsUI
   m_TagString: Untagged
@@ -1910,6 +1965,18 @@ MonoBehaviour:
   defaultScoreInterval: 200
   defaultTransitionDuration: 2
   defaultMasterVolume: 1
+--- !u!114 &1592888496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592888492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca1267685247fb4da7ad7e282f331a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIDocumentButtonAudio
 --- !u!114 &1793919389 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8184039023374631141, guid: da529554c4ab23a4d97f3d27ed734457, type: 3}
@@ -2241,7 +2308,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -2526,6 +2593,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2350450564170256138, guid: da529554c4ab23a4d97f3d27ed734457, type: 3}
+      propertyPath: explosionSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f0e1efa581d7b9d41b5375a1a0188037, type: 3}
     - target: {fileID: 4510931763765628274, guid: da529554c4ab23a4d97f3d27ed734457, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.25

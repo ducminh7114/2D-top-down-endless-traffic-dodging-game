@@ -1,10 +1,16 @@
+
 using UnityEngine;
-using System.Collections;
 using System;
 
 public class Health : MonoBehaviour
 {
+    [Header("Explosion")]
     public GameObject explosionPrefab;
+    public AudioClip explosionSound;
+    [Range(0f, 1f)]
+    public float explosionVolume = 1f;
+
+    [Header("Health")]
     public int defaultHealthPoint;
 
     public Action onDead;
@@ -22,19 +28,21 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int value)
     {
-        if (isDead || healthPoint <= 0) {
+        if (isDead || healthPoint <= 0 || value <= 0)
             return;
-        }
+
         healthPoint -= value;
         onHealthChanged?.Invoke();
-    
-        if (healthPoint <= 0 )
-        {
+
+        if (healthPoint <= 0)
             Die();
-        }
     }
+
     public void Heal(int value)
     {
+        if (isDead || value <= 0)
+            return;
+
         if (healthPoint >= defaultHealthPoint)
         {
             Debug.LogError("Player already at max health");
@@ -48,6 +56,7 @@ public class Health : MonoBehaviour
 
         onHealthChanged?.Invoke();
     }
+
     protected virtual void Die()
     {
         if (isDead)
@@ -57,7 +66,17 @@ public class Health : MonoBehaviour
 
         Debug.Log(gameObject.name + " is dying.");
 
-        // Create explosion
+        // Play explosion sound before destroying the object.
+        if (explosionSound != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                explosionSound,
+                transform.position,
+                explosionVolume
+            );
+        }
+
+        // Create explosion effect.
         if (explosionPrefab != null)
         {
             GameObject explosion = Instantiate(
@@ -69,15 +88,10 @@ public class Health : MonoBehaviour
             Destroy(explosion, 1f);
         }
 
-        // Schedule destruction BEFORE invoking the death event.
+        // Destroy object.
         Destroy(gameObject);
 
-        // Notify subscribers, such as PlayerHealth.
+        // Notify subscribers.
         onDead?.Invoke();
-    }
-
-    private void Update()
-    {
-        
     }
 }

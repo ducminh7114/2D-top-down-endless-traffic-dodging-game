@@ -343,6 +343,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   explosionPrefab: {fileID: 5688572793509234155, guid: 71f1ed9b099eb0e4990a224dab25359a, type: 3}
+  explosionSound: {fileID: 8300000, guid: 0b145e5ee9b76334d979c965d6e9bac3, type: 3}
+  explosionVolume: 1
   defaultHealthPoint: 1
   healthPoint: 0
   goldenExplosionPrefab: {fileID: 6806689034846774016, guid: be5e8497af15cb048b60832e662c04ad, type: 3}
@@ -374,6 +376,8 @@ MonoBehaviour:
   goldenPrefab: {fileID: 6748827233263193223}
   goldCoin: {fileID: 1497751018477288910}
   CoinReward: 1
+  coinCollectSound: {fileID: 0}
+  coinSoundVolume: 1
   carriesPowerUp: 0
 --- !u!114 &-611574791578385310
 MonoBehaviour:

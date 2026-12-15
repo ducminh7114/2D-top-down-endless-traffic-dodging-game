@@ -357,8 +357,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   explosionPrefab: {fileID: 5688572793509234155, guid: 71f1ed9b099eb0e4990a224dab25359a, type: 3}
+  explosionSound: {fileID: 8300000, guid: 0b145e5ee9b76334d979c965d6e9bac3, type: 3}
+  explosionVolume: 1
   defaultHealthPoint: 1
   healthPoint: 0
+  goldenExplosionPrefab: {fileID: 0}
 --- !u!114 &709011964758801235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -396,7 +399,12 @@ MonoBehaviour:
   RightHeadlight: {fileID: 0}
   LeftHeadlight: {fileID: 0}
   blinkInterval: 0.3
+  goldenChance: 0.01
+  canBecomeGolden: 0
   isGolden: 0
-  GoldColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  vehicleRenderer: {fileID: 0}
+  goldenPrefab: {fileID: 0}
+  goldCoin: {fileID: 0}
   CoinReward: 1
+  coinCollectSound: {fileID: 0}
+  coinSoundVolume: 1
+  carriesPowerUp: 0

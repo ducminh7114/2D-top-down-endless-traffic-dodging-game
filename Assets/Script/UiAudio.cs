@@ -28,19 +28,24 @@ public class UiAudio : MonoBehaviour
 
         Instance = this;
 
-        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
         audioSource.playOnAwake = false;
     }
 
     public void PlayHover()
     {
-        if (hoverSound != null)
+        if (audioSource != null && hoverSound != null)
             audioSource.PlayOneShot(hoverSound, hoverVolume);
     }
 
     public void PlayPress()
     {
-        if (pressSound != null)
+        if (audioSource != null && pressSound != null)
             audioSource.PlayOneShot(pressSound, pressVolume);
     }
 }

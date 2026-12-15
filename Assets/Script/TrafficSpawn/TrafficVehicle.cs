@@ -60,6 +60,12 @@ public class TrafficVehicle : MonoBehaviour
     [Header("Coin Reward")]
     public int CoinReward = 1;
 
+    [Header("Coin Collection Audio")]
+    public AudioClip coinCollectSound;
+
+    [Range(0f, 1f)]
+    public float coinSoundVolume = 1f;
+
     private bool coinCollected = false;
     private bool initialized;
 
@@ -166,9 +172,20 @@ public class TrafficVehicle : MonoBehaviour
 
         coinCollected = true;
 
+        // Add coins.
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddCoins(CoinReward);
+        }
+
+        // Play coin collection sound.
+        if (coinCollectSound != null)
+        {
+            AudioSource.PlayClipAtPoint(
+                coinCollectSound,
+                transform.position,
+                coinSoundVolume
+            );
         }
 
         Debug.Log(
@@ -178,7 +195,6 @@ public class TrafficVehicle : MonoBehaviour
 
         Destroy(gameObject);
     }
-
     private void StartTurningLight()
     {
         Light2D selectedLight = null;

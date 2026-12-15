@@ -453,6 +453,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   explosionPrefab: {fileID: 5688572793509234155, guid: 71f1ed9b099eb0e4990a224dab25359a, type: 3}
+  explosionSound: {fileID: 8300000, guid: 0b145e5ee9b76334d979c965d6e9bac3, type: 3}
+  explosionVolume: 1
   defaultHealthPoint: 1
   healthPoint: 0
   goldenExplosionPrefab: {fileID: 0}
@@ -488,17 +490,19 @@ MonoBehaviour:
   turnDirection: 1
   laneChangeDelay: 2
   laneChangeDuration: 1
-  turnAngle: 45
+  turnAngle: 17
   rotationSpeed: 5
-  RightHeadlight: {fileID: 4746273849018733330}
-  LeftHeadlight: {fileID: 5048687004316539281}
-  blinkInterval: 0.1
+  RightHeadlight: {fileID: 5048687004316539281}
+  LeftHeadlight: {fileID: 4746273849018733330}
+  blinkInterval: 0.3
   goldenChance: 0.01
   canBecomeGolden: 0
   isGolden: 0
   goldenPrefab: {fileID: 0}
   goldCoin: {fileID: 0}
   CoinReward: 1
+  coinCollectSound: {fileID: 0}
+  coinSoundVolume: 1
   carriesPowerUp: 0
 --- !u!1 &5908657799961630065
 GameObject:

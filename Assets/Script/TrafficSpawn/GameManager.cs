@@ -73,9 +73,11 @@ public class GameManager : MonoBehaviour
     private Dictionary<UIDocument, bool> documentStates =
     new Dictionary<UIDocument, bool>();
 
-    [Header("Audio")]
-    public AudioSource BGAudio;
-    public AudioClip BGAudioClip;
+    [Header("Background Audio")]
+    [SerializeField] private AudioSource BGAudio;
+    [SerializeField] private AudioClip BGAudioClip;
+    [SerializeField] private bool loopBackgroundMusic = true;
+    [SerializeField, Range(0f, 1f)] private float bgMusicVolume = 1f;
 
     private float scoreTimer;
 
@@ -103,9 +105,7 @@ public class GameManager : MonoBehaviour
 
         LoadPlayerData();
 
-        BGAudio = GetComponent<AudioSource>();
-        BGAudio.clip = BGAudioClip;
-        BGAudio.Play();
+        SetupBGAudio();
     }
 
     private void OnEnable()
@@ -231,7 +231,8 @@ public class GameManager : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        // Reset slow effect
+        PlayBGAudio();
+
         isTrafficSlowed = false;
         trafficSlowFactor = 1f;
 
@@ -357,7 +358,7 @@ public class GameManager : MonoBehaviour
             SavePlayerData();
         }
 
-        BGAudio.Stop();
+        StopBGAudio();
 
         HideOtherDocuments();
 
@@ -496,5 +497,51 @@ public class GameManager : MonoBehaviour
                 document.enabled = false;
             }
         }
+    }
+
+    private void SetupBGAudio()
+    {
+        // Get AudioSource if not assigned in Inspector
+        if (BGAudio == null)
+            BGAudio = GetComponent<AudioSource>();
+
+        if (BGAudio == null)
+        {
+            Debug.LogError(
+                "GameManager: No AudioSource found or assigned!"
+            );
+            return;
+        }
+
+        if (BGAudioClip == null)
+        {
+            Debug.LogError(
+                "GameManager: Background Audio Clip is not assigned!"
+            );
+            return;
+        }
+
+        BGAudio.clip = BGAudioClip;
+        BGAudio.loop = loopBackgroundMusic;
+        BGAudio.volume = bgMusicVolume;
+        BGAudio.playOnAwake = false;
+        BGAudio.ignoreListenerPause = true;
+
+        PlayBGAudio();
+    }
+
+    private void PlayBGAudio()
+    {
+        if (BGAudio == null || BGAudio.clip == null)
+            return;
+
+        if (!BGAudio.isPlaying)
+            BGAudio.Play();
+    }
+
+    private void StopBGAudio()
+    {
+        if (BGAudio != null && BGAudio.isPlaying)
+            BGAudio.Stop();
     }
 }
