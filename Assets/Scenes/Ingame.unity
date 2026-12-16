@@ -1083,7 +1083,7 @@ MonoBehaviour:
   scorePerSecond: 10
   baseTrafficSpeed: 1.5
   maximumTrafficSpeed: 3.5
-  baseSpawnInterval: 3
+  baseSpawnInterval: 4
   minimumSpawnInterval: 1.5
   baseUniqueCarChance: 0.05
   maximumUniqueCarChance: 0.3

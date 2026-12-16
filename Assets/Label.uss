@@ -1,0 +1,6 @@
+.label {
+    -unity-font-style: bold;
+    font-size: 35px;
+    -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/slider/slider.png?fileID=7652944562198768271&guid=819244c929a4fb54f8cc8a845b865bff&type=3#slider_11");
+}
