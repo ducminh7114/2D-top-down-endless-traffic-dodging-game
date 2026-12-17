@@ -375,6 +375,8 @@ MonoBehaviour:
   isGolden: 0
   goldenPrefab: {fileID: 6748827233263193223}
   goldCoin: {fileID: 1497751018477288910}
+  coinCollectPrefab: {fileID: 6806689034846774016, guid: be5e8497af15cb048b60832e662c04ad, type: 3}
+  CollectPrefabDuration: 0.4
   CoinReward: 1
   coinCollectSound: {fileID: 8300000, guid: 634876f0a3f1d2745ad677bdd5044df8, type: 3}
   coinSoundVolume: 1

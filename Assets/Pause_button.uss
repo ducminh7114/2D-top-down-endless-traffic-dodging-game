@@ -1,4 +1,5 @@
 .pause_button {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=-2187262524704464489&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_456");
 }
 
 .pause_button:hover {

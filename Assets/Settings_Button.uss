@@ -1,0 +1,11 @@
+.Settings_Button {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=2650740709195834170&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_263");
+}
+
+.Settings_Button:hover {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=5578420579117735002&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_264");
+}
+
+.Settings_Button:active {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=-536536731891957543&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_266");
+}

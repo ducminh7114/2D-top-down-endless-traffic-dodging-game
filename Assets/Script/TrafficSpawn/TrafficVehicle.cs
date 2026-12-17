@@ -57,6 +57,10 @@ public class TrafficVehicle : MonoBehaviour
     [Header("Golden Coin")]
     public GameObject goldCoin;
 
+    [Header("Coin Collection Effect")]
+    public GameObject coinCollectPrefab;
+    public float CollectPrefabDuration = 0.4f;
+
     [Header("Coin Reward")]
     public int CoinReward = 1;
 
@@ -170,15 +174,28 @@ public class TrafficVehicle : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
+        // Prevent multiple collections.
         coinCollected = true;
 
-        // Add coins.
+        // Spawn coin collection effect.
+        if (coinCollectPrefab != null)
+        {
+            GameObject effect = Instantiate(
+                coinCollectPrefab,
+                transform.position,
+                Quaternion.identity
+            );
+
+            Destroy(effect, CollectPrefabDuration);
+        }
+
+        // Add coins to player.
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddCoins(CoinReward);
         }
 
-        // Play coin collection sound.
+        // Play collection sound.
         if (coinCollectSound != null)
         {
             AudioSource.PlayClipAtPoint(
@@ -193,6 +210,7 @@ public class TrafficVehicle : MonoBehaviour
             CoinReward + " coin(s)"
         );
 
+        // Destroy golden vehicle.
         Destroy(gameObject);
     }
     private void StartTurningLight()
