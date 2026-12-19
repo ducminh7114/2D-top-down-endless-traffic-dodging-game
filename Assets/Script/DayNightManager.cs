@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -9,6 +8,10 @@ public class DayNightManager : MonoBehaviour
         Day,
         Night
     }
+
+    [Header("Enable")]
+    [Tooltip("Turn the whole day/night system on or off. Can be toggled while playing.")]
+    public bool enableDayNight = true;
 
     [Header("Score Settings")]
     [Min(1)]
@@ -47,7 +50,10 @@ public class DayNightManager : MonoBehaviour
 
     public EnvironmentState CurrentEnvironment { get; private set; }
 
+    public bool IsDayNightEnabled => enableDayNight;
+
     private int lastMilestone = -1;
+    private int lastScore;
 
     private float transitionTimer;
     private bool isTransitioning;
@@ -62,6 +68,11 @@ public class DayNightManager : MonoBehaviour
     private Color startBackground2Color;
 
     private Color targetBackgroundColor;
+
+    // Tracks the last applied value of the checkbox so changes
+    // made in the Inspector during Play Mode are detected.
+    private bool initialized;
+    private bool appliedEnabledState;
 
     private void Start()
     {
@@ -83,6 +94,13 @@ public class DayNightManager : MonoBehaviour
             }
         }
 
+        initialized = true;
+        appliedEnabledState = enableDayNight;
+
+        // When disabled at start, leave the scene exactly as authored.
+        if (!enableDayNight)
+            return;
+
         SetEnvironment(
             startAtDay
                 ? EnvironmentState.Day
@@ -93,13 +111,64 @@ public class DayNightManager : MonoBehaviour
 
     private void Update()
     {
+        // Detect the checkbox being changed at runtime.
+        if (initialized && enableDayNight != appliedEnabledState)
+            ApplyEnabledState();
+
+        if (!enableDayNight)
+            return;
+
         if (isTransitioning)
             UpdateTransition();
+    }
+
+    // Optional: toggle from other scripts or UI.
+    public void SetDayNightEnabled(bool value)
+    {
+        enableDayNight = value;
+
+        if (initialized)
+            ApplyEnabledState();
+    }
+
+    private void ApplyEnabledState()
+    {
+        appliedEnabledState = enableDayNight;
+
+        if (enableDayNight)
+        {
+            // Re-enabled: jump to the state that matches the current score.
+            int milestone = lastScore / Mathf.Max(1, scoreInterval);
+            lastMilestone = milestone;
+
+            bool isDay = milestone == 0
+                ? startAtDay
+                : milestone % 2 == 0;
+
+            SetEnvironment(
+                isDay
+                    ? EnvironmentState.Day
+                    : EnvironmentState.Night
+            );
+        }
+        else
+        {
+            // Disabled: stop any transition and return to day instantly.
+            isTransitioning = false;
+
+            SetEnvironment(EnvironmentState.Day, true);
+        }
     }
 
     // Called by GameManager whenever score changes.
     public void CheckScore(int score)
     {
+        // Always remember the score so re-enabling can resync.
+        lastScore = score;
+
+        if (!enableDayNight)
+            return;
+
         int milestone = score / Mathf.Max(1, scoreInterval);
 
         if (milestone == lastMilestone)

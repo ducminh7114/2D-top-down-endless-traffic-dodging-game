@@ -1,28 +1,35 @@
-
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 using UnityEngine.SceneManagement;
 
 public class MainMenuUI : MonoBehaviour
 {
     [Header("Scene Settings")]
-    public string gameSceneName = "InGame";
+    [FormerlySerializedAs("gameSceneName")]
+    public string normalSceneName = "InGame";
+    public string casualSceneName = "InGameCasual";
 
-    [Header("UI Document")]
+    [Header("UI Documents")]
     public UIDocument uiDocument;
+    public UIDocument GameModeUI;
 
     [Header("Settings Reference")]
     public SettingsUI settingsUI;
 
+    // Main menu elements.
     private Label highScoreText;
-
-    private Button startButton;
+    private Button gameModeButton;
     private Button settingsButton;
     private Button quitButton;
 
-    private VisualElement root;
+    // Game Mode document elements.
+    private Button normalModeButton;
+    private Button casualModeButton;
+    private Button backButton;
 
-    private bool initialized;
+    private VisualElement root;
+    private VisualElement gameModeRoot;
 
     private void OnEnable()
     {
@@ -35,7 +42,7 @@ public class MainMenuUI : MonoBehaviour
     }
 
     // ----------------------------------
-    // INITIALIZE UI
+    // INITIALIZE MAIN MENU UI
     // ----------------------------------
 
     private void InitializeUI()
@@ -51,22 +58,17 @@ public class MainMenuUI : MonoBehaviour
 
         root = uiDocument.rootVisualElement;
 
-        // Find UI elements.
         highScoreText = root.Q<Label>("HighScoreText");
-
-        startButton = root.Q<Button>("StartButton");
+        gameModeButton = root.Q<Button>("GameModeButton");
         settingsButton = root.Q<Button>("SettingsButton");
         quitButton = root.Q<Button>("QuitButton");
 
         // Connect Settings UI.
         if (settingsUI != null)
-        {
             settingsUI.backDocument = uiDocument;
-        }
 
-        // Register button events.
-        if (startButton != null)
-            startButton.clicked += StartGame;
+        if (gameModeButton != null)
+            gameModeButton.clicked += OpenGameMode;
 
         if (settingsButton != null)
             settingsButton.clicked += OpenSettings;
@@ -74,12 +76,58 @@ public class MainMenuUI : MonoBehaviour
         if (quitButton != null)
             quitButton.clicked += QuitGame;
 
-        // Initial UI setup.
         root.style.display = DisplayStyle.Flex;
 
-        UpdateHighScore();
+        // Game Mode document starts hidden.
+        if (GameModeUI != null && GameModeUI.rootVisualElement != null)
+            GameModeUI.rootVisualElement.style.display = DisplayStyle.None;
 
-        initialized = true;
+        UpdateHighScore();
+    }
+
+    // ----------------------------------
+    // BIND GAME MODE UI
+    // ----------------------------------
+
+    private void BindGameModeUI()
+    {
+        UnbindGameModeUI();
+
+        gameModeRoot = GameModeUI.rootVisualElement;
+
+        normalModeButton = gameModeRoot.Q<Button>("normalModeButton");
+        casualModeButton = gameModeRoot.Q<Button>("casualModeButton");
+        backButton = gameModeRoot.Q<Button>("BackButton");
+
+        if (normalModeButton != null)
+            normalModeButton.clicked += StartNormalGame;
+        else
+            Debug.LogWarning("MainMenuUI: 'normalModeButton' not found in GameModeUI.");
+
+        if (casualModeButton != null)
+            casualModeButton.clicked += StartCasualGame;
+        else
+            Debug.LogWarning("MainMenuUI: 'casualModeButton' not found in GameModeUI.");
+
+        if (backButton != null)
+            backButton.clicked += CloseGameMode;
+    }
+
+    private void UnbindGameModeUI()
+    {
+        if (normalModeButton != null)
+            normalModeButton.clicked -= StartNormalGame;
+
+        if (casualModeButton != null)
+            casualModeButton.clicked -= StartCasualGame;
+
+        if (backButton != null)
+            backButton.clicked -= CloseGameMode;
+
+        normalModeButton = null;
+        casualModeButton = null;
+        backButton = null;
+        gameModeRoot = null;
     }
 
     // ----------------------------------
@@ -88,8 +136,8 @@ public class MainMenuUI : MonoBehaviour
 
     private void UnregisterEvents()
     {
-        if (startButton != null)
-            startButton.clicked -= StartGame;
+        if (gameModeButton != null)
+            gameModeButton.clicked -= OpenGameMode;
 
         if (settingsButton != null)
             settingsButton.clicked -= OpenSettings;
@@ -97,7 +145,7 @@ public class MainMenuUI : MonoBehaviour
         if (quitButton != null)
             quitButton.clicked -= QuitGame;
 
-        initialized = false;
+        UnbindGameModeUI();
     }
 
     // ----------------------------------
@@ -106,27 +154,57 @@ public class MainMenuUI : MonoBehaviour
 
     private void UpdateHighScore()
     {
-        int highScore = PlayerPrefs.GetInt(
-            "TrafficHighScore",
-            0
-        );
+        int highScore = PlayerPrefs.GetInt("TrafficHighScore", 0);
 
         if (highScoreText != null)
-        {
-            highScoreText.text =
-                "HIGH SCORE: " + highScore;
-        }
+            highScoreText.text = "HIGH SCORE: " + highScore;
     }
 
     // ----------------------------------
     // START GAME
     // ----------------------------------
 
-    public void StartGame()
+    public void StartNormalGame()
     {
         Time.timeScale = 1f;
+        SceneManager.LoadScene(normalSceneName);
+    }
 
-        SceneManager.LoadScene(gameSceneName);
+    public void StartCasualGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(casualSceneName);
+    }
+
+    // ----------------------------------
+    // OPEN / CLOSE GAME MODE
+    // ----------------------------------
+
+    public void OpenGameMode()
+    {
+        if (GameModeUI == null)
+        {
+            Debug.LogError("MainMenuUI: GameModeUI reference is missing!");
+            return;
+        }
+
+        // Hide Main Menu.
+        if (root != null)
+            root.style.display = DisplayStyle.None;
+
+        // Enabling the document (re)creates its root, so bind after enabling.
+        GameModeUI.enabled = true;
+        BindGameModeUI();
+
+        GameModeUI.rootVisualElement.style.display = DisplayStyle.Flex;
+    }
+
+    public void CloseGameMode()
+    {
+        if (GameModeUI != null && GameModeUI.rootVisualElement != null)
+            GameModeUI.rootVisualElement.style.display = DisplayStyle.None;
+
+        ShowMainMenu();
     }
 
     // ----------------------------------
@@ -137,9 +215,7 @@ public class MainMenuUI : MonoBehaviour
     {
         if (settingsUI == null)
         {
-            Debug.LogError(
-                "MainMenuUI: SettingsUI reference is missing!"
-            );
+            Debug.LogError("MainMenuUI: SettingsUI reference is missing!");
             return;
         }
 
