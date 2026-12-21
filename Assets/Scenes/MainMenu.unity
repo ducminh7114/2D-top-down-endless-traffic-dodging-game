@@ -119,6 +119,75 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &201666796
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 201666797}
+  - component: {fileID: 201666799}
+  - component: {fileID: 201666798}
+  m_Layer: 0
+  m_Name: ConfirmDeleteDataUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &201666797
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201666796}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.69247, y: 3.1524, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &201666798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201666796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 342264b450a064c428f070671cfa163a, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: f1da37d7845cb9848837fbeb4d640a4b, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &201666799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201666796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c044206f8e2ea824c91bd94572af088c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConfirmDeleteUI
+  uiDocument: {fileID: 201666798}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -610,8 +679,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuUI
   normalSceneName: Normal
   casualSceneName: Casual
+  specialSceneName: Special
   uiDocument: {fileID: 1394192388}
   GameModeUI: {fileID: 2124685807}
+  HighScoresUI: {fileID: 0}
   settingsUI: {fileID: 1083995212}
 --- !u!114 &1394192388
 MonoBehaviour:
@@ -947,7 +1018,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4489478a05de2b046af24983cac190b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  currentState: 1
+  currentState: 0
+  modeId: 
+  allModeIds:
+  - InGame
+  - InGameCasual
+  - InGameSpecial
+  confirmDeleteUI: {fileID: 201666799}
   mainMenuSceneName: MainMenu
   scorePerSecond: 10
   baseTrafficSpeed: 1.5
@@ -960,6 +1037,7 @@ MonoBehaviour:
   trafficSpawner: {fileID: 0}
   scrollingBG: {fileID: 0}
   dayNightManager: {fileID: 0}
+  fogManager: {fileID: 0}
   uiDocument: {fileID: 0}
   gameOverUI: {fileID: 0}
   pauseMenuUI: {fileID: 0}
@@ -1184,3 +1262,4 @@ SceneRoots:
   - {fileID: 1959611655}
   - {fileID: 1836260000}
   - {fileID: 1886084365}
+  - {fileID: 201666797}

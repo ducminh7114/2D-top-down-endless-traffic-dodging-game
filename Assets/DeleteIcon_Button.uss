@@ -1,0 +1,13 @@
+
+
+.Delete_Button {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=-8681702660277972752&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_473");
+}
+
+.Delete_Button:hover {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=-5382387055445735495&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_474");
+}
+
+.Delete_Button:active {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=-6719939912069811671&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_476");
+}

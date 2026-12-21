@@ -1,0 +1,15 @@
+
+
+.yes_button {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=1049711970680318100&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_30");
+}
+
+.yes_button:hover {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=-2675595326481929552&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_25");
+}
+
+.yes-button:active {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=5247394887183296360&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_35");
+}
+
+

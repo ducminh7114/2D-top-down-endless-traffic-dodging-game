@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/YesIcon_Button.uss?fileID=7433441132597879392&amp;guid=7fb0028b922ede044bfd5454ca14754e&amp;type=3#YesIcon_Button"/>
+    <Style src="project://database/Assets/NoIcon_Button.uss?fileID=7433441132597879392&amp;guid=77fec8db063dfc3448ca94fd60051a19&amp;type=3#NoIcon_Button"/>
+    <ui:VisualElement name="ConfirmDeleteContainer" style="flex-grow: 1; justify-content: center;">
+        <ui:Image source="" style="position: absolute; align-self: center; width: 75%; height: 35%; background-image: url(&quot;project://database/Assets/Prefab/Ui/elegant_ui/panel/panel.png?fileID=-7685876479258388252&amp;guid=e75717ac295f4f1418f3d400a8173265&amp;type=3#panel_8&quot;); -unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); -unity-font-style: bold; font-size: 30px; color: rgb(220, 220, 220); align-items: center;"/>
+        <ui:Label text="Are you sure want to delete all data?" style="-unity-text-align: middle-center; white-space: pre-wrap; justify-content: flex-start; width: 45%; align-self: center; height: 20%; background-image: none; color: rgb(220, 220, 220); font-size: 35px; -unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); -unity-font-style: bold; top: -5%;"/>
+        <ui:VisualElement name="ButtonContainer" style="flex-grow: 1; width: 50%; height: 8%; align-self: center; position: absolute; top: 52%; flex-direction: row; align-items: center; justify-content: space-between;">
+            <ui:Button text="" name="NoButton" class="no_button" style="width: 25%; height: 100%; background-color: rgba(204, 204, 204, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
+            <ui:Button text="" name="YesButton" class="yes_button" style="height: 100%; width: 25%; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; background-color: rgba(188, 188, 188, 0);"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

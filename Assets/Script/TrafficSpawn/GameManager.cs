@@ -18,6 +18,21 @@ public class GameManager : MonoBehaviour
     [Header("Game State")]
     public GameState currentState = GameState.MainMenu;
 
+    [Header("Game Mode")]
+    [Tooltip("Leave empty to use the scene name as the mode ID.")]
+    public string modeId = "";
+
+    [Tooltip("Scene names of all modes. Must match the scene names in MainMenuUI.")]
+    public string[] allModeIds = { "InGame", "InGameCasual", "InGameSpecial" };
+
+    public const string HIGH_SCORE_PREFIX = "TrafficHighScore_";
+    public const string COINS_KEY = "TrafficCoins";
+
+    private string HighScoreKey => HIGH_SCORE_PREFIX + modeId;
+
+    [Header("Delete Data Confirmation")]
+    public ConfirmDeleteUI confirmDeleteUI;
+
     [Header("Scene Settings")]
     public string mainMenuSceneName = "MainMenu";
 
@@ -41,12 +56,12 @@ public class GameManager : MonoBehaviour
     public TrafficSpawner trafficSpawner;
     public ScrollingBG scrollingBG;
     public DayNightManager dayNightManager;
+    public FogManager fogManager;
 
     [Header("Coin System")]
     public int totalCoins { get; private set; }
 
     private const string HIGH_SCORE_KEY = "TrafficHighScore";
-    private const string COINS_KEY = "TrafficCoins";
 
     private Label coinText;
 
@@ -93,6 +108,8 @@ public class GameManager : MonoBehaviour
     private float trafficSlowFactor = 1f;
     private bool isTrafficSlowed;
 
+    public static event System.Action OnAllDataDeleted;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -103,8 +120,10 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
 
-        LoadPlayerData();
+        if (string.IsNullOrEmpty(modeId))
+            modeId = SceneManager.GetActiveScene().name;
 
+        LoadPlayerData();
         SetupBGAudio();
     }
 
@@ -146,15 +165,14 @@ public class GameManager : MonoBehaviour
 
     private void LoadPlayerData()
     {
-        highScore = PlayerPrefs.GetInt(HIGH_SCORE_KEY, 0);
+        highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
         totalCoins = PlayerPrefs.GetInt(COINS_KEY, 0);
     }
 
     private void SavePlayerData()
     {
-        PlayerPrefs.SetInt(HIGH_SCORE_KEY, highScore);
+        PlayerPrefs.SetInt(HighScoreKey, highScore);
         PlayerPrefs.SetInt(COINS_KEY, totalCoins);
-
         PlayerPrefs.Save();
     }
 
@@ -234,6 +252,10 @@ public class GameManager : MonoBehaviour
         PlayBGAudio();
 
         isTrafficSlowed = false;
+
+        if (fogManager != null)
+            fogManager.ResetFog();
+
         trafficSlowFactor = 1f;
 
         if (scrollingBG != null)
@@ -292,6 +314,11 @@ public class GameManager : MonoBehaviour
         if (dayNightManager != null)
         {
             dayNightManager.CheckScore(currentScore);
+        }
+
+        if (fogManager != null)
+        {
+            fogManager.CheckScore(currentScore);
         }
     }
 
@@ -379,6 +406,9 @@ public class GameManager : MonoBehaviour
             );
         }
 
+        if (fogManager != null)
+            fogManager.ResetFog();
+
         Time.timeScale = 0f;
 
         Debug.Log("Game Over successfully executed!");
@@ -403,6 +433,11 @@ public class GameManager : MonoBehaviour
 
         if (coinText != null)
             coinText.text = totalCoins.ToString();
+    }
+
+    public static int GetHighScore(string mode)
+    {
+        return PlayerPrefs.GetInt(HIGH_SCORE_PREFIX + mode, 0);
     }
 
     public void RestartGame()
@@ -436,35 +471,55 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void DeleteAllData()
+    // Call this from your delete button. It shows the Yes/No dialog first.
+    public void RequestDeleteAllData()
     {
-        // Delete existing game data
-        PlayerPrefs.DeleteKey(HIGH_SCORE_KEY);
+        if (confirmDeleteUI != null)
+            confirmDeleteUI.Open(DeleteAllData);
+        else
+        {
+            Debug.LogWarning("GameManager: ConfirmDeleteUI not assigned, deleting immediately.");
+            DeleteAllData();
+        }
+    }
+
+    public static void DeleteSavedData(IEnumerable<string> modeIds)
+    {
+        foreach (string id in modeIds)
+            PlayerPrefs.DeleteKey(HIGH_SCORE_PREFIX + id);
+
         PlayerPrefs.DeleteKey(COINS_KEY);
 
-        highScore = 0;
-        totalCoins = 0;
-        currentScore = 0;
-
-        // Reset all purchased skins and equip first car
         if (SkinManager.Instance != null)
-        {
             SkinManager.Instance.ResetSkinData();
-        }
 
         PlayerPrefs.Save();
 
-        UpdateUI();
-
-        if (currentState == GameState.GameOver &&
-            gameOverUI != null)
+        // Keep the in-memory values in sync (this also covers the
+        // GameManager that lives in the MainMenu scene).
+        if (Instance != null)
         {
-            gameOverUI.Show(currentScore, highScore);
+            Instance.highScore = 0;
+            Instance.totalCoins = 0;
+            Instance.currentScore = 0;
+            Instance.UpdateUI();
         }
+    }
+
+    public void DeleteAllData()
+    {
+        List<string> ids = new List<string>(allModeIds);
+        ids.Add(modeId);
+
+        DeleteSavedData(ids);
+
+        if (currentState == GameState.GameOver && gameOverUI != null)
+            gameOverUI.Show(currentScore, highScore);
+
+        OnAllDataDeleted?.Invoke();
 
         Debug.LogWarning("ALL DATA HAS BEEN DELETED");
     }
-
 
     public void SetBackgroundSlow(float multiplier)
     {

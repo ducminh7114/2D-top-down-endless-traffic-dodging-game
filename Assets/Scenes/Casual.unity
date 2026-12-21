@@ -1080,7 +1080,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   currentState: 1
-  mainMenuSceneName: MainMenu
+  mainMenuSceneName: Casual
   scorePerSecond: 10
   baseTrafficSpeed: 1.5
   maximumTrafficSpeed: 3.5
@@ -1092,6 +1092,7 @@ MonoBehaviour:
   trafficSpawner: {fileID: 1046492498}
   scrollingBG: {fileID: 68119516}
   dayNightManager: {fileID: 821022874}
+  fogManager: {fileID: 0}
   uiDocument: {fileID: 1029063526}
   gameOverUI: {fileID: 540106446}
   pauseMenuUI: {fileID: 1272958262}

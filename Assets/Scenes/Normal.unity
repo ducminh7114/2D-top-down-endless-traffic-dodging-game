@@ -841,6 +841,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b6386d245fe96f47ab4558de5cdc63c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightManager
+  enableDayNight: 1
   scoreInterval: 200
   startAtDay: 1
   globalLight: {fileID: 688022629}
@@ -1079,7 +1080,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   currentState: 1
-  mainMenuSceneName: MainMenu
+  mainMenuSceneName: Normal
   scorePerSecond: 10
   baseTrafficSpeed: 1.5
   maximumTrafficSpeed: 3.5
@@ -1091,6 +1092,7 @@ MonoBehaviour:
   trafficSpawner: {fileID: 1046492498}
   scrollingBG: {fileID: 68119516}
   dayNightManager: {fileID: 821022874}
+  fogManager: {fileID: 0}
   uiDocument: {fileID: 1029063526}
   gameOverUI: {fileID: 540106446}
   pauseMenuUI: {fileID: 1272958262}
