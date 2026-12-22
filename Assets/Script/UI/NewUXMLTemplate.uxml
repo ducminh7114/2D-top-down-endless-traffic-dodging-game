@@ -1,0 +1,15 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Textbox.uss?fileID=7433441132597879392&amp;guid=dc8086c91f2aef04b9b7e7120c1630a5&amp;type=3#Textbox"/>
+    <Style src="project://database/Assets/Textbox_2.uss?fileID=7433441132597879392&amp;guid=68f87ee92a809f64c92f5e2086e94501&amp;type=3#Textbox_2"/>
+    <Style src="project://database/Assets/game_button.uss?fileID=7433441132597879392&amp;guid=ac9c9a088d2bf8e4688fd1cc90b5f351&amp;type=3#game_button"/>
+    <ui:VisualElement name="ScoreboardContainer" style="flex-grow: 1; background-color: rgba(135, 206, 235, 0.498); align-items: center; align-content: center; justify-content: center;">
+        <ui:Label text="SCOREBOARD" name="Label" class="textbox" style="width: 63%; height: 10%; align-content: flex-start; -unity-font-style: bold; -unity-text-align: middle-center; color: rgb(240, 128, 128); top: auto; bottom: 9%; font-size: 40px;"/>
+        <ui:Label text="Casual" name="Label" class="textbox" style="width: 40%; height: 5%; align-content: flex-start; -unity-font-style: bold; -unity-text-align: middle-center;"/>
+        <ui:Label text="Label" name="CasualHighScoreText" class="textbox_2" style="-unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); font-size: 30px; -unity-font-style: bold; color: rgb(220, 220, 220); width: 30%; height: 5%;"/>
+        <ui:Label text="Normal" name="Label" class="textbox" style="width: 40%; height: 5%; align-content: flex-start; -unity-font-style: bold; -unity-text-align: middle-center;"/>
+        <ui:Label text="Label" name="NormalHighScoreText" class="textbox_2" style="-unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); font-size: 30px; -unity-font-style: bold; color: rgb(220, 220, 220); width: 30%; height: 5%;"/>
+        <ui:Label text="Special" name="Label" class="textbox" style="width: 40%; height: 5%; align-content: flex-start; -unity-font-style: bold; -unity-text-align: middle-center;"/>
+        <ui:Label text="Label" name="SpecialHighScoreText" class="textbox_2" style="-unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); font-size: 30px; -unity-font-style: bold; color: rgb(220, 220, 220); width: 30%; height: 5%;"/>
+        <ui:Button text="BACK" name="BackButton" class="gameButton" style="width: 30%; height: 9%; bottom: auto; top: 7%; -unity-font-style: bold; background-color: rgba(178, 178, 178, 0);"/>
+    </ui:VisualElement>
+</ui:UXML>

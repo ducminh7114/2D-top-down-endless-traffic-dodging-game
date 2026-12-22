@@ -18,6 +18,7 @@ public class MainMenuUI : MonoBehaviour
 
     [Header("References")]
     public SettingsUI settingsUI;
+    public ConfirmDeleteUI confirmDeleteUI;
 
     // Main menu elements.
     private Label highScoreText;
@@ -87,12 +88,16 @@ public class MainMenuUI : MonoBehaviour
 
         if (highScoresButton != null)
             highScoresButton.clicked += OpenHighScores;
+        else
+            Debug.LogWarning("MainMenuUI: 'HighScoresButton' (type Button) not found in the main menu UXML.");
 
         if (settingsButton != null)
             settingsButton.clicked += OpenSettings;
 
         if (deleteDataButton != null)
-            deleteDataButton.clicked += RequestDeleteAllData;
+            deleteDataButton.clicked += OpenConfirmDelete;
+        else
+            Debug.LogWarning("MainMenuUI: 'DeleteDataButton' (type Button) not found in the main menu UXML.");
 
         if (quitButton != null)
             quitButton.clicked += QuitGame;
@@ -228,7 +233,7 @@ public class MainMenuUI : MonoBehaviour
             settingsButton.clicked -= OpenSettings;
 
         if (deleteDataButton != null)
-            deleteDataButton.clicked -= RequestDeleteAllData;
+            deleteDataButton.clicked -= OpenConfirmDelete;
 
         if (quitButton != null)
             quitButton.clicked -= QuitGame;
@@ -254,18 +259,43 @@ public class MainMenuUI : MonoBehaviour
     }
 
     // ----------------------------------
-    // DELETE ALL DATA (handled by GameManager)
+    // DELETE ALL DATA (separate Confirm Delete document)
     // ----------------------------------
 
-    public void RequestDeleteAllData()
+    public void OpenConfirmDelete()
     {
-        if (GameManager.Instance == null)
+        Debug.Log("MainMenuUI: Delete Data clicked.");
+
+        if (confirmDeleteUI == null)
         {
-            Debug.LogError("MainMenuUI: No GameManager found in the MainMenu scene!");
+            Debug.LogError("MainMenuUI: Confirm Delete UI is not assigned in the Inspector!");
             return;
         }
 
-        GameManager.Instance.RequestDeleteAllData();
+        // ConfirmDeleteUI closes itself after Yes or No.
+        confirmDeleteUI.Open(ConfirmDeleteAllData);
+    }
+
+    private void ConfirmDeleteAllData()
+    {
+        if (GameManager.Instance != null)
+        {
+            // Same delete as in-game. Fires GameManager.OnAllDataDeleted -> HandleDataDeleted().
+            GameManager.Instance.DeleteAllData();
+        }
+        else
+        {
+            Debug.LogWarning("MainMenuUI: No GameManager in the scene, using static delete.");
+
+            GameManager.DeleteSavedData(new[]
+            {
+                normalSceneName,
+                casualSceneName,
+                specialSceneName
+            });
+
+            HandleDataDeleted();
+        }
     }
 
     private void HandleDataDeleted()

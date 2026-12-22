@@ -118,7 +118,7 @@ public class GameOverUI : MonoBehaviour
     private void DeleteAllData()
     {
         if (GameManager.Instance != null)
-            GameManager.Instance.DeleteAllData();
+            GameManager.Instance.RequestDeleteAllData();
     }
 }
 

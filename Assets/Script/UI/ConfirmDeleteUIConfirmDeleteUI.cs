@@ -14,6 +14,7 @@ public class ConfirmDeleteUI : MonoBehaviour
     private void OnEnable()
     {
         Bind();
+
         if (root != null)
             root.style.display = DisplayStyle.None;
     }
@@ -37,8 +38,18 @@ public class ConfirmDeleteUI : MonoBehaviour
         }
 
         root = uiDocument.rootVisualElement;
+
+        if (root == null)
+        {
+            Debug.LogError("ConfirmDeleteUI: rootVisualElement is null. Check Source Asset and Panel Settings.");
+            return;
+        }
+
         yesButton = root.Q<Button>("YesButton");
         noButton = root.Q<Button>("NoButton");
+
+        if (yesButton == null || noButton == null)
+            Debug.LogWarning("ConfirmDeleteUI: 'YesButton' or 'NoButton' (type Button) not found in the Confirm Delete UXML.");
 
         if (yesButton != null) yesButton.clicked += OnYes;
         if (noButton != null) noButton.clicked += Close;
@@ -54,7 +65,7 @@ public class ConfirmDeleteUI : MonoBehaviour
         root = null;
     }
 
-    // Call this with the action to run when the player presses Yes.
+    // Call this with the method to run when the player presses Yes.
     public void Open(Action onConfirmedCallback)
     {
         onConfirmed = onConfirmedCallback;
@@ -62,11 +73,25 @@ public class ConfirmDeleteUI : MonoBehaviour
         if (uiDocument == null)
             uiDocument = GetComponent<UIDocument>();
 
+        if (uiDocument == null)
+        {
+            Debug.LogError("ConfirmDeleteUI: UIDocument not assigned!");
+            return;
+        }
+
+        // Works even if the object was left inactive in the scene.
+        if (!gameObject.activeSelf)
+            gameObject.SetActive(true);
+
         uiDocument.enabled = true;
         Bind();
 
-        if (root != null)
-            root.style.display = DisplayStyle.Flex;
+        if (root == null)
+            return;
+
+        root.style.display = DisplayStyle.Flex;
+
+        Debug.Log("ConfirmDeleteUI: opened.");
     }
 
     private void OnYes()

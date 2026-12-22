@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
     public string modeId = "";
 
     [Tooltip("Scene names of all modes. Must match the scene names in MainMenuUI.")]
-    public string[] allModeIds = { "InGame", "InGameCasual", "InGameSpecial" };
+    public string[] allModeIds = { "Casual", "Normal", "Special" };
 
     public const string HIGH_SCORE_PREFIX = "TrafficHighScore_";
     public const string COINS_KEY = "TrafficCoins";
