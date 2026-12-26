@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UIElements;
 using System;
@@ -37,10 +36,34 @@ public class SkinShopUI : MonoBehaviour
 
         if (SkinManager.Instance != null)
             SkinManager.Instance.OnSkinDataChanged += RefreshUI;
+
+        if (IAPManager.Instance != null)
+            IAPManager.Instance.Changed += RefreshUI;
+    }
+
+    // Runs after every Awake, so both managers exist even if OnEnable was too early.
+    private void Start()
+    {
+        if (SkinManager.Instance != null)
+        {
+            SkinManager.Instance.OnSkinDataChanged -= RefreshUI;
+            SkinManager.Instance.OnSkinDataChanged += RefreshUI;
+        }
+
+        if (IAPManager.Instance != null)
+        {
+            IAPManager.Instance.Changed -= RefreshUI;
+            IAPManager.Instance.Changed += RefreshUI;
+        }
+
+        RefreshUI();
     }
 
     private void OnDisable()
     {
+        if (IAPManager.Instance != null)
+            IAPManager.Instance.Changed -= RefreshUI;
+
         if (SkinManager.Instance != null)
             SkinManager.Instance.OnSkinDataChanged -= RefreshUI;
 
@@ -154,6 +177,14 @@ public class SkinShopUI : MonoBehaviour
         {
             SkinManager.Instance.EquipSkin(index);
         }
+        else if (SkinManager.Instance.IsRealMoney(index))
+        {
+            if (IAPManager.Instance != null)
+                IAPManager.Instance.Buy(
+                    SkinManager.Instance.carSkins[index].productId);
+            else
+                Debug.LogError("IAPManager not found!");
+        }
         else
         {
             SkinManager.Instance.BuySkin(index);
@@ -164,7 +195,7 @@ public class SkinShopUI : MonoBehaviour
 
     public void RefreshUI()
     {
-        if (SkinManager.Instance == null)
+        if (SkinManager.Instance == null || carBuyButtons == null)
             return;
 
         for (int i = 0; i < carBuyButtons.Length; i++)
@@ -188,10 +219,19 @@ public class SkinShopUI : MonoBehaviour
                 carBuyButtons[i].text = "EQUIP";
                 carBuyButtons[i].SetEnabled(true);
             }
+            else if (SkinManager.Instance.IsRealMoney(i))
+            {
+                IAPManager iap = IAPManager.Instance;
+                string price = iap != null
+                    ? iap.GetPrice(SkinManager.Instance.carSkins[i].productId)
+                    : null;
+
+                // Shows the store price so players know it costs real money.
+                carBuyButtons[i].text = price ?? "BUY $";
+                carBuyButtons[i].SetEnabled(iap != null && !iap.IsBusy);
+            }
             else
             {
-                int price = SkinManager.Instance.carSkins[i].price;
-
                 carBuyButtons[i].text = "BUY";
                 carBuyButtons[i].SetEnabled(true);
             }

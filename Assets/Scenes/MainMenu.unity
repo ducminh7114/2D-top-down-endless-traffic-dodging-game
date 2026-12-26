@@ -811,6 +811,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1753783789}
   - component: {fileID: 1753783790}
+  - component: {fileID: 1753783791}
   m_Layer: 0
   m_Name: SkinShopManager
   m_TagString: Untagged
@@ -849,23 +850,47 @@ MonoBehaviour:
   - carName: blue
     carSprite: {fileID: -8127664819160566852, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
     price: 5
+    paidWithRealMoney: 0
+    productId: 
   - carName: red
     carSprite: {fileID: -6345428105476626154, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
     price: 5
+    paidWithRealMoney: 0
+    productId: 
   - carName: white
     carSprite: {fileID: 2787458895233110915, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
     price: 5
+    paidWithRealMoney: 0
+    productId: 
   - carName: yellow
     carSprite: {fileID: 2348362748469623844, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
     price: 5
+    paidWithRealMoney: 0
+    productId: 
   - carName: white convette
     carSprite: {fileID: -947976824803589051, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
-    price: 5
+    price: 500
+    paidWithRealMoney: 1
+    productId: skin_car5
   - carName: truck
     carSprite: {fileID: 1627340682546684527, guid: 96770a2686ed3b04b9b62bf747a2a1a3, type: 3}
-    price: 5
+    price: 500
+    paidWithRealMoney: 1
+    productId: skin_car6
   playerTag: Player
   defaultCarIndex: 0
+--- !u!114 &1753783791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1753783787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c16b18ad95391ba4a8b22c898bb206b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IapManager
 --- !u!1 &1836259998
 GameObject:
   m_ObjectHideFlags: 0

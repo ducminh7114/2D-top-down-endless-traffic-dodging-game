@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
@@ -13,6 +12,10 @@ public class SkinManager : MonoBehaviour
         public string carName;
         public Sprite carSprite;
         public int price = 500;
+
+        [Header("Real Money (tick on 2 cars only)")]
+        public bool paidWithRealMoney;
+        public string productId;    // e.g. skin_car5
     }
 
     [Header("Car Skins")]
@@ -96,12 +99,20 @@ public class SkinManager : MonoBehaviour
         return EquippedCarIndex == index;
     }
 
+    public bool IsRealMoney(int index)
+    {
+        return IsValidIndex(index) &&
+               index != defaultCarIndex &&
+               carSkins[index].paidWithRealMoney;
+    }
+
+    // Coin purchases only. Real-money cars go through IapManager.
     public bool BuySkin(int index)
     {
         if (!IsValidIndex(index))
             return false;
 
-        if (IsOwned(index))
+        if (IsOwned(index) || IsRealMoney(index))
             return false;
 
         if (GameManager.Instance == null)
@@ -118,14 +129,36 @@ public class SkinManager : MonoBehaviour
             return false;
         }
 
+        Unlock(index);
+        return true;
+    }
+
+    // Called by IapManager after the store reports a payment.
+    public bool UnlockProduct(string productId)
+    {
+        for (int i = 0; i < carSkins.Length; i++)
+        {
+            if (IsRealMoney(i) && carSkins[i].productId == productId)
+            {
+                if (!IsOwned(i))
+                    Unlock(i);
+
+                return true;
+            }
+        }
+
+        Debug.LogError("No car uses product ID: " + productId);
+        return false;
+    }
+
+    private void Unlock(int index)
+    {
         PlayerPrefs.SetInt(OwnedKey(index), 1);
         PlayerPrefs.Save();
 
         OnSkinDataChanged?.Invoke();
 
         Debug.Log(carSkins[index].carName + " purchased!");
-
-        return true;
     }
 
     public bool EquipSkin(int index)

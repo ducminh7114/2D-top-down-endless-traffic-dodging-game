@@ -277,9 +277,7 @@ Transform:
   m_LocalPosition: {x: 8.1182, y: -2.66, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 299565188}
-  - {fileID: 1542053408}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &68119516
@@ -296,8 +294,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScrollingBG
   background1: {fileID: 299565188}
   background2: {fileID: 1542053408}
-  backgroundHeight: 10
-  recycleY: -15
+  backgroundHeight: 15
+  recycleY: -20.92
   baseSpeed: 3
   maximumSpeed: 12
 --- !u!1 &299565184
@@ -384,12 +382,12 @@ Transform:
   m_GameObject: {fileID: 299565184}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.1482, y: -4.26, z: 0.42}
+  m_LocalPosition: {x: -0.029999733, y: -6.92, z: 0.42}
   m_LocalScale: {x: 5.621326, y: 10.94072, z: 0.98232}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1855959082}
-  m_Father: {fileID: 68119515}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &389361718
 GameObject:
@@ -1972,12 +1970,12 @@ Transform:
   m_GameObject: {fileID: 1542053404}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.1482, y: -17.69, z: 0.42}
+  m_LocalPosition: {x: -0.029999733, y: -20.35, z: 0.42}
   m_LocalScale: {x: 5.621326, y: 10.94072, z: 0.98232}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1955104583}
-  m_Father: {fileID: 68119515}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1592888492
 GameObject:
@@ -2701,6 +2699,8 @@ SceneRoots:
   - {fileID: 1046492499}
   - {fileID: 1272958261}
   - {fileID: 1029063527}
+  - {fileID: 299565188}
+  - {fileID: 1542053408}
   - {fileID: 905851402}
   - {fileID: 68119515}
   - {fileID: 821022875}
