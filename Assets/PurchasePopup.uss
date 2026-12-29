@@ -1,0 +1,98 @@
+.purchase-popup {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(105, 105, 105);
+}
+
+.purchase-popup__panel {
+    width: 80%;
+    max-width: 640px;
+    min-width: 280px;
+    padding-left: 28px;
+    padding-right: 28px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    background-color: rgb(31, 36, 50);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-color: rgb(100, 115, 150);
+    border-right-color: rgb(100, 115, 150);
+    border-bottom-color: rgb(100, 115, 150);
+    border-left-color: rgb(100, 115, 150);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.purchase-popup__title {
+    margin-bottom: 14px;
+    color: rgb(255, 255, 255);
+    font-size: 32px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.purchase-popup__message {
+    margin-bottom: 8px;
+    color: rgb(220, 225, 235);
+    font-size: 22px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.purchase-popup__button-row {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.purchase-popup__button {
+    flex-grow: 1;
+    min-height: 64px;
+    margin-left: 8px;
+    margin-right: 8px;
+    color: white;
+    font-size: 22px;
+    -unity-font-style: bold;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.purchase-popup__button--yes {
+    background-color: rgb(40, 145, 85);
+}
+
+.purchase-popup__button--yes:hover {
+    background-color: rgb(55, 175, 105);
+}
+
+.purchase-popup__button--no {
+    background-color: rgb(165, 55, 55);
+}
+
+.purchase-popup__button--no:hover {
+    background-color: rgb(200, 70, 70);
+}
+
+.purchase-popup__button--ok {
+    background-color: rgb(55, 105, 185);
+}
+
+.purchase-popup__button--ok:hover {
+    background-color: rgb(75, 130, 215);
+}
+
+.purchase-popup__button:active {
+}

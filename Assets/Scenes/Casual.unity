@@ -839,7 +839,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b6386d245fe96f47ab4558de5cdc63c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightManager
-  enableDayNight: 0
+  enableDayNight: 1
   scoreInterval: 200
   startAtDay: 1
   globalLight: {fileID: 688022629}
@@ -2630,7 +2630,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: f0e1efa581d7b9d41b5375a1a0188037, type: 3}
     - target: {fileID: 3567916806634137284, guid: da529554c4ab23a4d97f3d27ed734457, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4510931763765628274, guid: da529554c4ab23a4d97f3d27ed734457, type: 3}
       propertyPath: m_LocalPosition.x

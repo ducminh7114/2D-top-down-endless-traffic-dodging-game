@@ -24,11 +24,37 @@ public class SkinShopUI : MonoBehaviour
         "Car6BuyButton"
     };
 
+    [Header("Popup Template")]
+    [Tooltip("Assign PurchasePopup.uxml here. The script will add it to the Shop UI automatically.")]
+    public VisualTreeAsset purchasePopupTemplate;
+
+    [Header("Popup UXML Element Names")]
+    [Tooltip("These names must match the elements inside PurchasePopup.uxml.")]
+    public string popupOverlayName = "PurchasePopup";
+    public string popupTitleName = "PopupTitle";
+    public string popupMessageName = "PopupMessage";
+    public string popupYesButtonName = "PopupYesButton";
+    public string popupNoButtonName = "PopupNoButton";
+    public string popupOkButtonName = "PopupOkButton";
+
     private Button shopButton;
     private Button backButton;
     private Button[] carBuyButtons;
     private Action[] carCallbacks;
     private Label coinText;
+
+    // These elements are created and styled in UXML/USS, not by this script.
+    private VisualElement popupOverlay;
+    private Label popupTitle;
+    private Label popupMessage;
+    private Button popupYesButton;
+    private Button popupNoButton;
+    private Button popupOkButton;
+    private Action popupYesAction;
+    private bool popupUIReady;
+
+    // Real-money car waiting for the store's answer (-1 = none).
+    private int pendingIndex = -1;
 
     private void OnEnable()
     {
@@ -59,6 +85,11 @@ public class SkinShopUI : MonoBehaviour
         RefreshUI();
     }
 
+    private void Update()
+    {
+        CheckPendingPurchase();
+    }
+
     private void OnDisable()
     {
         if (IAPManager.Instance != null)
@@ -68,6 +99,8 @@ public class SkinShopUI : MonoBehaviour
             SkinManager.Instance.OnSkinDataChanged -= RefreshUI;
 
         UnregisterButtons();
+        HidePopup();
+        pendingIndex = -1;
     }
 
     private void SetupUI()
@@ -78,24 +111,12 @@ public class SkinShopUI : MonoBehaviour
             return;
         }
 
-        VisualElement mainRoot =
-            mainMenuDocument.rootVisualElement;
-
-        VisualElement shopRoot =
-            shopDocument.rootVisualElement;
+        VisualElement mainRoot = mainMenuDocument.rootVisualElement;
+        VisualElement shopRoot = shopDocument.rootVisualElement;
 
         shopButton = mainRoot.Q<Button>(shopButtonName);
         backButton = shopRoot.Q<Button>(backButtonName);
         coinText = shopRoot.Q<Label>(coinTextName);
-
-        Debug.Log("GameManager: " + GameManager.Instance);
-
-        Debug.Log("CoinText found: " + (coinText != null));
-
-        if (GameManager.Instance != null)
-        {
-            Debug.Log("Current coins: " + GameManager.Instance.totalCoins);
-        }
 
         if (shopButton != null)
             shopButton.clicked += OpenShop;
@@ -113,9 +134,7 @@ public class SkinShopUI : MonoBehaviour
         for (int i = 0; i < carBuyButtons.Length; i++)
         {
             int index = i;
-
-            carBuyButtons[i] =
-                shopRoot.Q<Button>(carBuyButtonNames[i]);
+            carBuyButtons[i] = shopRoot.Q<Button>(carBuyButtonNames[i]);
 
             if (carBuyButtons[i] != null)
             {
@@ -124,43 +143,96 @@ public class SkinShopUI : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning(
-                    carBuyButtonNames[i] + " not found!");
+                Debug.LogWarning(carBuyButtonNames[i] + " not found!");
             }
         }
 
+        SetupPopup(shopRoot);
         ShowMainMenu();
         RefreshUI();
     }
 
+    private void SetupPopup(VisualElement shopRoot)
+    {
+        // First check whether the popup is already embedded in the Shop UXML.
+        popupOverlay = shopRoot.Q<VisualElement>(popupOverlayName);
+
+        // If it is not embedded, instantiate the separate UXML template automatically.
+        // This avoids requiring the user to copy/paste the popup hierarchy into Shop.uxml.
+        if (popupOverlay == null && purchasePopupTemplate != null)
+        {
+            purchasePopupTemplate.CloneTree(shopRoot);
+            popupOverlay = shopRoot.Q<VisualElement>(popupOverlayName);
+        }
+
+        if (popupOverlay == null)
+        {
+            string reason = purchasePopupTemplate == null
+                ? "Purchase Popup Template is not assigned. Drag PurchasePopup.uxml into this field in the Inspector."
+                : "The assigned UXML does not contain an element named '" + popupOverlayName + "'.";
+
+            Debug.LogError("Cannot set up the purchase popup. " + reason, this);
+            popupUIReady = false;
+            return;
+        }
+
+        // Always start hidden, before checking child elements.
+        popupOverlay.style.display = DisplayStyle.None;
+
+        // Find the required popup elements inside the instantiated popup.
+        popupTitle = popupOverlay.Q<Label>(popupTitleName);
+        popupMessage = popupOverlay.Q<Label>(popupMessageName);
+        popupYesButton = popupOverlay.Q<Button>(popupYesButtonName);
+        popupNoButton = popupOverlay.Q<Button>(popupNoButtonName);
+        popupOkButton = popupOverlay.Q<Button>(popupOkButtonName);
+
+        popupUIReady = popupTitle != null &&
+                       popupMessage != null &&
+                       popupYesButton != null &&
+                       popupNoButton != null &&
+                       popupOkButton != null;
+
+        if (!popupUIReady)
+        {
+            Debug.LogError(
+                "The popup UXML is missing one or more required elements. Check these names in PurchasePopup.uxml and the SkinShopUI Inspector: " +
+                popupTitleName + ", " + popupMessageName + ", " + popupYesButtonName + ", " +
+                popupNoButtonName + ", " + popupOkButtonName + ".",
+                this);
+            return;
+        }
+
+        // Connect the buttons to the existing purchase logic.
+        popupYesButton.clicked -= ConfirmPopup;
+        popupNoButton.clicked -= HidePopup;
+        popupOkButton.clicked -= HidePopup;
+
+        popupYesButton.clicked += ConfirmPopup;
+        popupNoButton.clicked += HidePopup;
+        popupOkButton.clicked += HidePopup;
+    }
+
     private void OpenShop()
     {
-        mainMenuDocument.rootVisualElement.style.display =
-            DisplayStyle.None;
-
-        shopDocument.rootVisualElement.style.display =
-            DisplayStyle.Flex;
-
+        mainMenuDocument.rootVisualElement.style.display = DisplayStyle.None;
+        shopDocument.rootVisualElement.style.display = DisplayStyle.Flex;
         RefreshUI();
     }
 
     private void CloseShop()
     {
-        shopDocument.rootVisualElement.style.display =
-            DisplayStyle.None;
-
-        mainMenuDocument.rootVisualElement.style.display =
-            DisplayStyle.Flex;
+        HidePopup();
+        shopDocument.rootVisualElement.style.display = DisplayStyle.None;
+        mainMenuDocument.rootVisualElement.style.display = DisplayStyle.Flex;
     }
 
     private void ShowMainMenu()
     {
-        mainMenuDocument.rootVisualElement.style.display =
-            DisplayStyle.Flex;
-
-        shopDocument.rootVisualElement.style.display =
-            DisplayStyle.None;
+        mainMenuDocument.rootVisualElement.style.display = DisplayStyle.Flex;
+        shopDocument.rootVisualElement.style.display = DisplayStyle.None;
     }
+
+    // ---------- Buying ----------
 
     private void HandleCarButton(int index)
     {
@@ -176,22 +248,103 @@ public class SkinShopUI : MonoBehaviour
         if (SkinManager.Instance.IsOwned(index))
         {
             SkinManager.Instance.EquipSkin(index);
+            RefreshUI();
+            return;
         }
-        else if (SkinManager.Instance.IsRealMoney(index))
-        {
-            if (IAPManager.Instance != null)
-                IAPManager.Instance.Buy(
-                    SkinManager.Instance.carSkins[index].productId);
-            else
-                Debug.LogError("IAPManager not found!");
-        }
+
+        SkinManager.CarSkin skin = SkinManager.Instance.carSkins[index];
+
+        string cost = SkinManager.Instance.IsRealMoney(index)
+            ? GetStorePrice(skin.productId) ?? "real money"
+            : skin.price + " coins";
+
+        ShowConfirm(
+            "CONFIRM PURCHASE",
+            "Buy " + skin.carName + " for " + cost + "?",
+            () => PurchaseSkin(index));
+    }
+
+    // Runs only after the player presses the popup's YES button.
+    private void PurchaseSkin(int index)
+    {
+        if (SkinManager.Instance == null || SkinManager.Instance.IsOwned(index))
+            return;
+
+        if (SkinManager.Instance.IsRealMoney(index))
+            BuyWithMoney(index);
         else
-        {
-            SkinManager.Instance.BuySkin(index);
-        }
+            BuyWithCoins(index);
 
         RefreshUI();
     }
+
+    private void BuyWithCoins(int index)
+    {
+        SkinManager.CarSkin skin = SkinManager.Instance.carSkins[index];
+
+        if (SkinManager.Instance.BuySkin(index))
+        {
+            ShowSuccess(skin.carName);
+            return;
+        }
+
+        string reason = "Something went wrong. Please try again.";
+
+        if (GameManager.Instance != null &&
+            GameManager.Instance.totalCoins < skin.price)
+        {
+            int missing = skin.price - GameManager.Instance.totalCoins;
+            reason = "Not enough coins. You need " + missing + " more.";
+        }
+
+        ShowResult("PURCHASE FAILED", reason);
+    }
+
+    private void BuyWithMoney(int index)
+    {
+        IAPManager iap = IAPManager.Instance;
+
+        if (iap == null || iap.IsBusy)
+        {
+            ShowResult("PURCHASE FAILED", "The store is not ready. Please try again.");
+            return;
+        }
+
+        pendingIndex = index;
+        iap.Buy(SkinManager.Instance.carSkins[index].productId);
+        CheckPendingPurchase();
+    }
+
+    // Owned = success. Store no longer busy and still not owned = failed or cancelled.
+    private void CheckPendingPurchase()
+    {
+        if (pendingIndex < 0 || SkinManager.Instance == null)
+            return;
+
+        int index = pendingIndex;
+
+        if (SkinManager.Instance.IsOwned(index))
+        {
+            pendingIndex = -1;
+            ShowSuccess(SkinManager.Instance.carSkins[index].carName);
+            RefreshUI();
+        }
+        else if (IAPManager.Instance == null || !IAPManager.Instance.IsBusy)
+        {
+            pendingIndex = -1;
+            ShowResult("PURCHASE FAILED", "The purchase was cancelled or not completed.");
+            RefreshUI();
+        }
+    }
+
+    private string GetStorePrice(string productId)
+    {
+        return IAPManager.Instance != null
+            ? IAPManager.Instance.GetPrice(productId)
+            : null;
+    }
+
+    // ---------- UI refresh ----------
 
     public void RefreshUI()
     {
@@ -222,17 +375,17 @@ public class SkinShopUI : MonoBehaviour
             else if (SkinManager.Instance.IsRealMoney(i))
             {
                 IAPManager iap = IAPManager.Instance;
-                string price = iap != null
-                    ? iap.GetPrice(SkinManager.Instance.carSkins[i].productId)
-                    : null;
 
                 // Shows the store price so players know it costs real money.
-                carBuyButtons[i].text = price ?? "BUY $";
+                carBuyButtons[i].text =
+                    GetStorePrice(SkinManager.Instance.carSkins[i].productId) ?? "BUY $";
                 carBuyButtons[i].SetEnabled(iap != null && !iap.IsBusy);
             }
             else
             {
-                carBuyButtons[i].text = "BUY";
+                // Stays clickable without enough coins, so the fail popup can show.
+                carBuyButtons[i].text =
+                    SkinManager.Instance.carSkins[i].price + " COINS";
                 carBuyButtons[i].SetEnabled(true);
             }
         }
@@ -241,8 +394,7 @@ public class SkinShopUI : MonoBehaviour
         {
             if (GameManager.Instance != null)
             {
-                coinText.text =
-                    " " + GameManager.Instance.totalCoins;
+                coinText.text = " " + GameManager.Instance.totalCoins;
             }
             else
             {
@@ -254,6 +406,64 @@ public class SkinShopUI : MonoBehaviour
         {
             Debug.LogError("CoinText Label was not found!");
         }
+    }
+
+    // ---------- Popup control ----------
+    // This section only changes text, visibility and button behaviour.
+    // All layout, colours, fonts, borders and images are set in UXML/USS.
+
+    private void ShowConfirm(string title, string message, Action onYes)
+    {
+        popupYesAction = onYes;
+
+        if (!OpenPopup(title, message, true))
+            popupYesAction = null;
+    }
+
+    private void ShowResult(string title, string message)
+    {
+        popupYesAction = null;
+        OpenPopup(title, message, false);
+    }
+
+    private void ShowSuccess(string carName)
+    {
+        ShowResult("PURCHASE SUCCESSFUL", "You now own " + carName + "!");
+    }
+
+    private bool OpenPopup(string title, string message, bool isConfirm)
+    {
+        if (!popupUIReady || popupOverlay == null)
+        {
+            Debug.LogError("Cannot show purchase popup because its UXML elements are not set up.");
+            return false;
+        }
+
+        popupTitle.text = title;
+        popupMessage.text = message;
+
+        popupYesButton.style.display = isConfirm ? DisplayStyle.Flex : DisplayStyle.None;
+        popupNoButton.style.display = isConfirm ? DisplayStyle.Flex : DisplayStyle.None;
+        popupOkButton.style.display = isConfirm ? DisplayStyle.None : DisplayStyle.Flex;
+
+        popupOverlay.style.display = DisplayStyle.Flex;
+        popupOverlay.BringToFront();
+        return true;
+    }
+
+    private void ConfirmPopup()
+    {
+        Action action = popupYesAction;
+        HidePopup();
+        action?.Invoke();
+    }
+
+    private void HidePopup()
+    {
+        popupYesAction = null;
+
+        if (popupOverlay != null)
+            popupOverlay.style.display = DisplayStyle.None;
     }
 
     private void UnregisterButtons()
@@ -268,12 +478,18 @@ public class SkinShopUI : MonoBehaviour
         {
             for (int i = 0; i < carBuyButtons.Length; i++)
             {
-                if (carBuyButtons[i] != null &&
-                    carCallbacks[i] != null)
-                {
+                if (carBuyButtons[i] != null && carCallbacks[i] != null)
                     carBuyButtons[i].clicked -= carCallbacks[i];
-                }
             }
         }
+
+        if (popupYesButton != null)
+            popupYesButton.clicked -= ConfirmPopup;
+
+        if (popupNoButton != null)
+            popupNoButton.clicked -= HidePopup;
+
+        if (popupOkButton != null)
+            popupOkButton.clicked -= HidePopup;
     }
 }

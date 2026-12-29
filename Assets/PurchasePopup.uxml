@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/NoIcon_Button.uss?fileID=7433441132597879392&amp;guid=77fec8db063dfc3448ca94fd60051a19&amp;type=3#NoIcon_Button"/>
+    <Style src="project://database/Assets/YesIcon_Button.uss?fileID=7433441132597879392&amp;guid=7fb0028b922ede044bfd5454ca14754e&amp;type=3#YesIcon_Button"/>
+    <Style src="project://database/Assets/game_button.uss?fileID=7433441132597879392&amp;guid=ac9c9a088d2bf8e4688fd1cc90b5f351&amp;type=3#game_button"/>
+    <ui:VisualElement name="PurchasePopup" class="purchase-popup" style="justify-content: flex-start; top: auto; width: 100%; align-self: center; height: 100%; background-color: rgba(105, 105, 105, 0.576);">
+        <ui:VisualElement name="PopupPanel" class="purchase-popup__panel" style="height: 30%; justify-content: space-around; width: 70%; align-self: center; align-content: center; align-items: stretch; top: 30%; background-image: url(&quot;project://database/Assets/Prefab/Ui/elegant_ui/panel/panel.png?fileID=5950795232997044144&amp;guid=e75717ac295f4f1418f3d400a8173265&amp;type=3#panel_9&quot;);">
+            <ui:Label name="PopupTitle" text="CONFIRM PURCHASE" class="purchase-popup__title" style="font-size: 40px; -unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); -unity-text-align: upper-center; color: rgb(220, 220, 220); top: 8%;"/>
+            <ui:Label name="PopupMessage" text="Are you sure you want to buy this item?" class="purchase-popup__message" style="font-size: 30px; -unity-font-definition: url(&quot;project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&amp;guid=148ebedd64f6e3244aaf537d46c3df0c&amp;type=3#BoldPixels&quot;); -unity-text-align: upper-center; color: rgb(220, 220, 220); width: 60%; align-self: center; white-space: pre-wrap;"/>
+            <ui:VisualElement name="PopupButtonRow" class="purchase-popup__button-row" style="height: 30%; width: 80%; align-self: center; top: -9%; align-items: stretch; align-content: center;">
+                <ui:VisualElement name="YesNoPanel" style="flex-grow: 1; flex-direction: row; justify-content: space-between; width: 90%; height: 100%; align-self: center; align-content: flex-start; position: absolute;">
+                    <ui:Button name="PopupNoButton" text="" class="purchase-popup__button purchase-popup__button--yes no_button" style="width: 25%; height: auto; background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
+                    <ui:Button name="PopupYesButton" text="" class="purchase-popup__button purchase-popup__button--no yes_button" style="width: 25%; background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;"/>
+                </ui:VisualElement>
+                <ui:Button name="PopupOkButton" text="OK" class="purchase-popup__button purchase-popup__button--ok gameButton" style="width: 50%; align-self: center; align-content: flex-end; top: 19%; height: 80%;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

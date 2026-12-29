@@ -460,6 +460,13 @@ MonoBehaviour:
   - Car4Button
   - Car5Button
   - Car6Button
+  purchasePopupTemplate: {fileID: 9197481963319205126, guid: 0d0e3185005915b44b83c4558a016534, type: 3}
+  popupOverlayName: PurchasePopup
+  popupTitleName: PopupTitle
+  popupMessageName: PopupMessage
+  popupYesButtonName: PopupYesButton
+  popupNoButtonName: PopupNoButton
+  popupOkButtonName: PopupOkButton
 --- !u!114 &582442509
 MonoBehaviour:
   m_ObjectHideFlags: 0
