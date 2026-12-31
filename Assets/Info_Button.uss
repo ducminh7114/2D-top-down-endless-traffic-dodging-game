@@ -1,0 +1,11 @@
+.info_button {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=776928195382441000&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_239");
+}
+
+.info_button:hover {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=1563658103163646322&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_243");
+}
+
+.info_button:active {
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/icon_button/icon_button.png?fileID=8471071737873054730&guid=dc3966436b729594eb8f7e4baddd3ffe&type=3#icon_button_245");
+}

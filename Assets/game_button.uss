@@ -3,6 +3,8 @@
     -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
     -unity-background-image-tint-color: rgb(116, 131, 174);
     font-size: 35px;
+    flex-shrink: 1;
+    flex-wrap: wrap;
 }
 
 .gameButton:active {
@@ -10,6 +12,8 @@
     -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
     -unity-background-image-tint-color: rgb(116, 131, 174);
     font-size: 35px;
+    flex-shrink: 1;
+    flex-wrap: wrap;
 }
 
 .gameButton {
@@ -18,6 +22,6 @@
     -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
     font-size: 35px;
     -unity-background-image-tint-color: rgb(255, 255, 255);
+    flex-shrink: 1;
+    flex-wrap: wrap;
 }
-
-

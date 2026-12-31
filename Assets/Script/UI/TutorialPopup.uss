@@ -1,0 +1,61 @@
+.tutorial-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.tutorial-card {
+    width: 85%;
+    max-height: 90%;
+    padding: 32px;
+    align-items: center;
+    background-color: rgb(32, 36, 48);
+    border-radius: 24px;
+    background-image: url("project://database/Assets/Prefab/Ui/elegant_ui/panel/panel.png?fileID=5950795232997044144&guid=e75717ac295f4f1418f3d400a8173265&type=3#panel_9");
+}
+
+.tutorial-title {
+    font-size: 56px;
+    color: white;
+    -unity-font-style: bold;
+    margin-bottom: 24px;
+    -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
+}
+
+.tutorial-image {
+    width: 80%;
+    height: 300px;
+    flex-shrink: 1;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.tutorial-list {
+    width: 100%;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.tutorial-line {
+    font-size: 36px;
+    color: white;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+    -unity-font-definition: url("project://database/Assets/Prefab/Ui/BoldPixels.ttf?fileID=12800000&guid=148ebedd64f6e3244aaf537d46c3df0c&type=3#BoldPixels");
+    align-self: center;
+}
+
+.tutorial-button {
+    width: 60%;
+    height: 110px;
+    flex-shrink: 0;
+    font-size: 40px;
+    border-radius: 16px;
+}

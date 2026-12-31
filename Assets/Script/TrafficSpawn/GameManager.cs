@@ -458,6 +458,9 @@ public class GameManager : MonoBehaviour
 
     public void OpenPauseMenu()
     {
+        if (currentState != GameState.Playing || TutorialPopupUI.IsOpen)
+            return;
+
         if (currentState != GameState.Playing)
             return;
 
@@ -493,6 +496,7 @@ public class GameManager : MonoBehaviour
         if (SkinManager.Instance != null)
             SkinManager.Instance.ResetSkinData();
 
+        TutorialPopupUI.ResetAllTutorials();
         PlayerPrefs.Save();
 
         // Keep the in-memory values in sync (this also covers the

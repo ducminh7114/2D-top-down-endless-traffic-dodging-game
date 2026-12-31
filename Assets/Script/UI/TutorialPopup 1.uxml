@@ -1,0 +1,15 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Script/UI/TutorialPopup.uss?fileID=7433441132597879392&amp;guid=ea13641354655264b91dee9e4ec17f73&amp;type=3#TutorialPopup"/>
+    <Style src="project://database/Assets/game_button.uss?fileID=7433441132597879392&amp;guid=ac9c9a088d2bf8e4688fd1cc90b5f351&amp;type=3#game_button"/>
+    <Style src="project://database/Assets/Textbox.uss?fileID=7433441132597879392&amp;guid=dc8086c91f2aef04b9b7e7120c1630a5&amp;type=3#Textbox"/>
+    <ui:VisualElement name="TutorialRoot" class="tutorial-overlay" style="top: 0%; left: 0%; right: 0%; bottom: 0%;">
+        <ui:VisualElement class="tutorial-card" style="height: 50%; background-color: rgba(32, 36, 48, 0);">
+            <ui:Label name="TutorialTitle" text="HOW TO PLAY" class="tutorial-title textbox" style="width: 50%; height: 20%; -unity-text-align: middle-center; flex-basis: auto; top: -6%; flex-shrink: 1;"/>
+            <ui:VisualElement name="TutorialImage" class="tutorial-image" style="height: 200px; width: 80%; flex-wrap: wrap;"/>
+            <ui:VisualElement name="InstructionList" class="tutorial-list">
+                <ui:Label text="Instruction goes here." class="tutorial-line" style="-unity-text-align: middle-center;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Button name="BackButton" text="BACK" class="gameButton" style="width: 50%; height: 8%; background-color: rgba(188, 188, 188, 0); font-size: 40px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; flex-shrink: 0;"/>
+    </ui:VisualElement>
+</ui:UXML>
